@@ -3,1438 +3,699 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anderson Labs | AI Education for a Brighter Tomorrow (Grades 3–12)</title>
-  <meta name="description" content="Anderson Labs empowers young minds with AI education. We teach Artificial Intelligence, Python coding, and machine learning to school kids in Grades 3 to 12. Book a free trial class today.">
-  <meta name="keywords" content="Anderson Labs, AI for kids, coding for kids, Artificial Intelligence course, Python for children, machine learning school students">
-  
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <title>Anderson Labs | Learn Today. Lead Tomorrow.</title>
+  <meta name="description" content="Anderson Labs teaches school and college students how to build and train their own AI from scratch on a normal laptop using a free Kaggle account. Small batches of 10 students only.">
+
+  <!-- Google Fonts: Space Grotesk + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Branded Favicon matching Anderson Labs chevron -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 8L8 88H32L50 50L68 88H92L50 8Z' fill='%230B1E38'/><polygon points='50,52 35,84 65,84' fill='%231A68FA'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Branded Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2304050A'/><path d='M50 12L12 86H34L50 52L66 86H88L50 12Z' fill='%23F8FAFC'/><polygon points='50,54 36,84 64,84' fill='%23FFE81F'/></svg>">
 
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Subtle Lightweight Starfield -->
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
 
-  <!-- Top Announcement Bar -->
-  <aside class="top-notice-bar" aria-label="Announcement">
-    <span class="badge-hot">Admissions Open</span>
-    <span>🚀 Train Your Own AI from Scratch on a Normal Laptop • Small Batches of 10 Students Only • Apply Today &rarr;</span>
-    <a href="#contact" onclick="openApplyModal(); return false;">Apply for Next Cohort &rarr;</a>
-  </aside>
-
-  <!-- Main Navigation Header -->
+  <!-- Minimalist Top Header -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#" class="brand-logo-wrap" aria-label="Anderson Labs Home">
-        <!-- Exact Anderson Labs geometric chevron logo -->
-        <svg class="brand-icon-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Deep navy outer chevron / delta -->
-          <path d="M50 8L8 88H32L50 50L68 88H92L50 8Z" fill="#0B1E38"/>
-          <!-- Bright electric blue inset chevron / apex -->
-          <polygon points="50,52 35,84 65,84" fill="#1A68FA"/>
+      <a href="#top" class="brand-logo" aria-label="Anderson Labs Home">
+        <svg class="brand-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 8L8 88H32L50 50L68 88H92L50 8Z" fill="#F8FAFC"/>
+          <polygon points="50,52 35,84 65,84" fill="#FFE81F"/>
         </svg>
-        <div class="brand-text-block">
-          <div class="brand-name">Anderson <span>Labs</span></div>
-          <div class="brand-tagline-sub">LEARN • BUILD • CREATE • TOMORROW</div>
+        <div class="brand-wordmark">
+          <span class="brand-name">ANDERSON <span>LABS</span></span>
+          <span class="brand-sub">LEARN • BUILD • CREATE • TOMORROW</span>
         </div>
       </a>
 
-      <nav aria-label="Main Navigation">
+      <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="nav-links">
-          <li><a href="#kaggle-stack">No Fancy Hardware</a></li>
-          <li><a href="#curriculum">What You'll Build</a></li>
-          <li><a href="#playground">Interactive Demo</a></li>
-          <li><a href="#projects">Student Projects</a></li>
-          <li><a href="#founder">Founder Story</a></li>
-          <li><a href="#faqs">FAQs</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#curriculum">Curriculum</a></li>
+          <li><a href="#live-demo">Live AI Lab</a></li>
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#founder">Founder &amp; Network</a></li>
+          <li><a href="#apply">Apply</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a href="tel:+919644853833" class="header-phone-pill" title="Call Anderson Labs">
-          <span>📞</span> +91 9644853833
+        <a href="tel:+919644853833" class="header-tel" aria-label="Call +91 9644853833">
+          +91 9644853833
         </a>
-        <button class="btn btn-primary btn-sm" onclick="openApplyModal()">Apply Now</button>
-        <button class="mobile-nav-toggle" id="mobile-toggle" aria-label="Toggle Menu">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        <a href="#apply" class="btn btn-gold btn-sm header-apply-btn"><span class="apply-full">Apply — Batch of 10</span><span class="apply-short">Apply</span></a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open Menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- ===================================================================
-         Hero Section (Humanized, Persuasive, High-End AI Engineering)
-         =================================================================== -->
-    <section class="hero-section" id="hero">
-      <div class="container hero-grid">
-        <div class="hero-text-col">
-          <div class="hero-pill-badge">
-            <span class="sparkle-icon">🔥</span>
-            <span>Stop Just Using AI. Start Building It.</span>
-          </div>
-
-          <h1 class="hero-title">
-            Train Your Own AI from Scratch on a <span class="highlight-blue">Normal Laptop</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            Anyone can type a prompt into ChatGPT. We teach ambitious school and college students how to actually build and train their own custom AI. No expensive gaming computer, zero cloud bills — just your everyday laptop and direct mentorship in focused batches of 10 students only.
-          </p>
-
-          <div class="hero-features-chips">
-            <span class="chip-item"><span class="check">💻</span> Any Normal Everyday Laptop (8GB RAM)</span>
-            <span class="chip-item"><span class="check">⚡</span> 100% Free Cloud Power (Zero Cloud Bills)</span>
-            <span class="chip-item"><span class="check">🧠</span> Train Your Own AI Models from Scratch</span>
-            <span class="chip-item"><span class="check">👥</span> Small Batches: 10 Students Only</span>
-            <span class="chip-item"><span class="check">🎯</span> Real Working AI Projects on GitHub</span>
-          </div>
-
-          <div class="hero-cta-group">
-            <button class="btn btn-primary btn-lg" onclick="openApplyModal()">
-              <span>Apply to Build Your Own AI</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-            <a href="#kaggle-stack" class="btn btn-secondary btn-lg">How It Works on Any Laptop &darr;</a>
-          </div>
-
-          <div class="hero-guarantee">
-            <div class="hero-guarantee-item">
-              <span>🔒</span> Small Batches (10 Students Only)
-            </div>
-            <div class="hero-guarantee-item">
-              <span>💳</span> Zero AWS / Server Cloud Bills
-            </div>
-            <div class="hero-guarantee-item">
-              <span>🛡️</span> Hands-On Personal Mentorship
-            </div>
-          </div>
+  <main id="top">
+    <!-- =================================================================
+         HERO SECTION — Minimalist Star Wars Title Treatment
+         ================================================================= -->
+    <section class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-kicker mono">
+          <span class="pulse-dot"></span>
+          EPISODE I // SMALL BATCHES OF 10 STUDENTS ONLY
         </div>
 
-        <div class="hero-visual-card">
-          <div class="hero-main-frame">
-            <img src="assets/poster.jpg" alt="Anderson Labs - AI Education for a Brighter Tomorrow" class="hero-poster-preview-img" id="hero-main-img">
-
-            <!-- Floating Badge 1 -->
-            <div class="float-badge float-badge-1">
-              <div class="float-badge-icon" style="background: #FEF3C7; color: #D97706;">⚡</div>
-              <div>
-                <div class="float-badge-title">Any Everyday Laptop</div>
-                <div class="float-badge-subtitle">100% Free Cloud Power</div>
-              </div>
-            </div>
-
-            <!-- Floating Badge 2 -->
-            <div class="float-badge float-badge-2">
-              <div class="float-badge-icon" style="background: #E0F2FE; color: #0284C7;">🧠</div>
-              <div>
-                <div class="float-badge-title">Build Your Own AI</div>
-                <div class="float-badge-subtitle">From Zero to Trained Model</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quick Sync Strip -->
-      <div class="container">
-        <div class="poster-sync-banner">
-          <div class="container poster-sync-inner">
-            <div class="poster-sync-left">
-              <div class="poster-sync-icon">🎓</div>
-              <div class="poster-sync-text">
-                <h4>Empowering Young Minds to Create with AI</h4>
-                <p>Move beyond being a technology consumer. Learn step-by-step how to train, program, and launch your own intelligent models.</p>
-              </div>
-            </div>
-            <div>
-              <a href="#playground" class="btn btn-accent btn-sm">Try Interactive AI Demo &darr;</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         The Normal Laptop Promise (Hardware Demystified)
-         =================================================================== -->
-    <section class="section" id="kaggle-stack">
-      <div class="container">
-        <div class="kaggle-promise-section">
-          <div class="container" style="position: relative; z-index: 2;">
-            <span class="kaggle-header-badge">⚡ Zero Expensive Equipment Needed</span>
-            <h2 class="kaggle-promise-title">You Don't Need an Expensive Gaming Rig to Build Real AI</h2>
-            <p class="kaggle-promise-subtitle">
-              Most people assume training artificial intelligence requires massive supercomputers or huge cloud bills. We prove you can build and train real, working AI on the everyday laptop you already own — using 100% free cloud supercomputers.
-            </p>
-
-            <div class="kaggle-triad-grid">
-              <div class="kaggle-triad-card">
-                <div class="kaggle-card-icon">💻</div>
-                <h4>1. The Laptop You Already Own</h4>
-                <p>Any basic Windows laptop, MacBook, Linux PC, or even a Chromebook with 8GB RAM. If your laptop can browse the web, it can train an AI model.</p>
-                <span class="kaggle-spec-pill">✓ Zero Hardware Purchases Needed</span>
-              </div>
-
-              <div class="kaggle-triad-card">
-                <div class="kaggle-card-icon">⚡</div>
-                <h4>2. Free Cloud Supercomputers</h4>
-                <p>We connect you to Google's cloud infrastructure (Kaggle), giving you <strong>30 hours of free dedicated AI supercomputing power every single week</strong>. Zero credit card, zero surprise bills.</p>
-                <span class="kaggle-spec-pill">✓ 30 Hours/Week Free Cloud Supercomputer</span>
-              </div>
-
-              <div class="kaggle-triad-card">
-                <div class="kaggle-card-icon">🧠</div>
-                <h4>3. Real AI That You Actually Built</h4>
-                <p>You won't be playing with toy blocks. You will train custom, thinking AI models from scratch that you can show your friends, teachers, and university admissions officers.</p>
-                <span class="kaggle-spec-pill">✓ Real Working AI • Your Own Portfolio</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         The 4 Core Pillars (Humanized, Inspiring & Builder-Focused)
-         =================================================================== -->
-    <section class="section section-alt" id="pillars">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">The Anderson Labs Way</span>
-          <h2 class="section-title">Don't Just Prompt Other People's AI. Build Your Own.</h2>
-          <p class="section-subtitle">
-            Generic coding camps teach kids to drag colorful blocks or type prompts into someone else's chatbot. We give ambitious students the superpower to understand, train, and own the technology shaping our future.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <!-- Pillar 1 -->
-          <div class="pillar-card">
-            <div class="pillar-icon-box pillar-icon-purple">🧠</div>
-            <h3 class="pillar-title">Train AI from Scratch</h3>
-            <p class="pillar-desc">
-              Watch an AI brain learn its first words. Write the core code that makes neural networks think, connect patterns, and generate original sentences.
-            </p>
-            <span class="pillar-highlight purple">Build Your First AI Model</span>
-          </div>
-
-          <!-- Pillar 2 -->
-          <div class="pillar-card">
-            <div class="pillar-icon-box pillar-icon-cyan">&lt;/&gt;</div>
-            <h3 class="pillar-title">Customize Powerful AI</h3>
-            <p class="pillar-desc">
-              Take world-class open AI models and train them with your own specialized knowledge to build intelligent assistants in science, medicine, coding, or gaming.
-            </p>
-            <span class="pillar-highlight cyan">Create Domain-Specific AI</span>
-          </div>
-
-          <!-- Pillar 3 -->
-          <div class="pillar-card">
-            <div class="pillar-icon-box pillar-icon-amber">💡</div>
-            <h3 class="pillar-title">Run on Any Normal Laptop</h3>
-            <p class="pillar-desc">
-              No expensive gaming computers or costly cloud bills. We train on free high-speed cloud supercomputers accessible right from your browser.
-            </p>
-            <span class="pillar-highlight amber">100% Free Cloud Power</span>
-          </div>
-
-          <!-- Pillar 4 -->
-          <div class="pillar-card">
-            <div class="pillar-icon-box pillar-icon-blue">🚀</div>
-            <h3 class="pillar-title">Small Batches (10 Students Only)</h3>
-            <p class="pillar-desc">
-              Never get lost in a 500-student Zoom webinar. Batches are strictly capped at 10 students so every student gets personal attention, interactive live debugging, and direct founder mentorship.
-            </p>
-            <span class="pillar-highlight blue">10 Students per Batch • High-Touch</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Target Audience & Curriculum Details (Hands-On Learning Roadmap)
-         =================================================================== -->
-    <section class="section" id="curriculum">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Hands-On Learning Roadmap</span>
-          <h2 class="section-title">What You Will Learn to Build</h2>
-          <p class="section-subtitle">
-            A clear, step-by-step roadmap designed to take curious school and college students from basic logic to training custom intelligent AI models.
-          </p>
-        </div>
-
-        <!-- Grade Track Selector -->
-        <div class="track-switcher">
-          <button class="track-btn active" data-track="track-1" onclick="switchTrack('track-1')">
-            <span>🌱</span> Level 1: How AI Thinks &amp; Python Basics (Grades 6–8)
-          </button>
-          <button class="track-btn" data-track="track-2" onclick="switchTrack('track-2')">
-            <span>⚡</span> Level 2: Build &amp; Train Your Own AI from Scratch (Grades 8–10)
-          </button>
-          <button class="track-btn" data-track="track-3" onclick="switchTrack('track-3')">
-            <span>🚀</span> Level 3: Train Advanced AI for Real Applications (Grades 10–12 &amp; College)
-          </button>
-        </div>
-
-        <!-- Track 1: Foundations & Python Tensors -->
-        <div class="track-content-panel active" id="track-1">
-          <div class="track-card-detailed">
-            <div class="track-banner">
-              <div class="track-banner-info">
-                <h3>🌱 Level 1: How AI Thinks &amp; Python Logic</h3>
-                <p>No prior coding required. Learn how computers process data, how numbers turn into intelligence, and write your first neural network logic.</p>
-              </div>
-              <div class="track-banner-meta">
-                <div class="track-badge-metric">
-                  <span class="number">12 Weeks</span>
-                  <span class="label">Course Duration</span>
-                </div>
-                <div class="track-badge-metric">
-                  <span class="number">10 Students</span>
-                  <span class="label">Batch Size</span>
-                </div>
-                <div class="track-badge-metric">
-                  <span class="number">Normal Laptop</span>
-                  <span class="label">Hardware Needed</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="track-body-grid">
-              <div class="track-modules-list">
-                <div class="module-row">
-                  <div class="module-number">1</div>
-                  <div class="module-content">
-                    <h5>Python for Young Innovators</h5>
-                    <p>Functions, data structures, math visualization, and writing clean, modern Python code from day one.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">2</div>
-                  <div class="module-content">
-                    <h5>How Machines Learn Patterns</h5>
-                    <p>Understanding inputs, weights, predictions, and how neural networks get smarter by correcting mistakes.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">3</div>
-                  <div class="module-content">
-                    <h5>Connecting to Free Cloud Power</h5>
-                    <p>Setting up your free cloud supercomputing workspace in 2 clicks. Run real AI code with zero subscription fees.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">4</div>
-                  <div class="module-content">
-                    <h5>Teaching Your Code to Recognize Patterns</h5>
-                    <p>Building your first computer vision classifier that can read human handwriting and classify images.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="track-outcomes-box">
-                <h4>🏆 What Students Build:</h4>
-                <ul class="projects-built-list">
-                  <li><span class="proj-icon">🔢</span> <strong>Handwritten Number Classifier:</strong> An AI program that recognizes human digits with 98% accuracy.</li>
-                  <li><span class="proj-icon">📈</span> <strong>Smart Prediction Engine:</strong> A visual model that learns to predict real-world outcomes.</li>
-                  <li><span class="proj-icon">⚡</span> <strong>Live Cloud Workspace:</strong> A working cloud notebook you can open and run on any laptop.</li>
-                </ul>
-                <button class="btn btn-primary" style="width: 100%;" onclick="openApplyModal('Level 1: AI Foundations & Python Logic (Grades 6–8)')">
-                  Apply for Level 1 &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Track 2: Build & Train Your Own AI from Scratch -->
-        <div class="track-content-panel" id="track-2">
-          <div class="track-card-detailed">
-            <div class="track-banner">
-              <div class="track-banner-info">
-                <h3>⚡ Level 2: Build &amp; Train Your Own AI from Scratch</h3>
-                <p>Ever wondered how modern AI like ChatGPT actually works? You'll code the core thinking architecture and train your own mini-AI that reads, learns, and writes on its own.</p>
-              </div>
-              <div class="track-banner-meta">
-                <div class="track-badge-metric">
-                  <span class="number">16 Weeks</span>
-                  <span class="label">Course Duration</span>
-                </div>
-                <div class="track-badge-metric">
-                  <span class="number">10 Students</span>
-                  <span class="label">Batch Size</span>
-                </div>
-                <div class="track-badge-metric">
-                  <span class="number">Trained by You</span>
-                  <span class="label">Custom AI Model</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="track-body-grid">
-              <div class="track-modules-list">
-                <div class="module-row">
-                  <div class="module-number">1</div>
-                  <div class="module-content">
-                    <h5>Teaching Words to Computers</h5>
-                    <p>How artificial intelligence breaks human sentences into numbers, tokens, and contextual meanings.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">2</div>
-                  <div class="module-content">
-                    <h5>The Attention Engine (The Core of Modern AI)</h5>
-                    <p>The breakthrough idea behind transformers: how AI figures out which words in a sentence relate to each other.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">3</div>
-                  <div class="module-content">
-                    <h5>Assembling Your AI Brain</h5>
-                    <p>Connecting all the neural layers together to build a complete thinking model capable of generating original text.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">4</div>
-                  <div class="module-content">
-                    <h5>Training Day on Free Cloud Supercomputers</h5>
-                    <p>Feed your model books, code, or stories and watch it learn in real-time — going from random gibberish to fluent English!</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="track-outcomes-box">
-                <h4>🏆 What Students Build:</h4>
-                <ul class="projects-built-list">
-                  <li><span class="proj-icon">🧠</span> <strong>Your Own Custom AI Model:</strong> A language model trained from scratch that generates original stories or code.</li>
-                  <li><span class="proj-icon">📚</span> <strong>Custom Vocabulary Engine:</strong> An algorithm that turns any book or text into AI-ready intelligence.</li>
-                  <li><span class="proj-icon">📊</span> <strong>Live Learning Dashboard:</strong> Real graphs proving your model is genuinely learning and improving.</li>
-                </ul>
-                <button class="btn btn-primary" style="width: 100%;" onclick="openApplyModal('Level 2: Build & Train Your Own AI from Scratch (Grades 8–10)')">
-                  Apply for Level 2 &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Track 3: Train Advanced AI for Real Applications -->
-        <div class="track-content-panel" id="track-3">
-          <div class="track-card-detailed">
-            <div class="track-banner">
-              <div class="track-banner-info">
-                <h3>🚀 Level 3: Train Advanced AI for Real-World Applications</h3>
-                <p>Take powerful open-source AI models and train them with specialized knowledge to build a domain expert. Launch a live public web app ready for university admissions portfolios.</p>
-              </div>
-              <div class="track-banner-meta">
-                <div class="track-badge-metric">
-                  <span class="number">16–20 Weeks</span>
-                  <span class="label">Course Duration</span>
-                </div>
-                <div class="track-badge-metric">
-                  <span class="number">10 Students</span>
-                  <span class="label">Batch Size</span>
-                </div>
-                <div class="track-badge-metric">
-                  <span class="number">Real App</span>
-                  <span class="label">Live Deployed</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="track-body-grid">
-              <div class="track-modules-list">
-                <div class="module-row">
-                  <div class="module-number">1</div>
-                  <div class="module-content">
-                    <h5>Teaching AI to Answer Questions &amp; Follow Instructions</h5>
-                    <p>Turning a raw text generator into a polite, reliable, and intelligent personal assistant.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">2</div>
-                  <div class="module-content">
-                    <h5>Smart Training on Normal Laptops</h5>
-                    <p>Learn the modern industry trick: how to customize massive AI models using just 8GB of laptop memory.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">3</div>
-                  <div class="module-content">
-                    <h5>Hands-On Domain Specialization</h5>
-                    <p>Train your AI on specialized data: create an AI doctor, legal advisor, coding tutor, or game master.</p>
-                  </div>
-                </div>
-                <div class="module-row">
-                  <div class="module-number">4</div>
-                  <div class="module-content">
-                    <h5>Launch Your AI as a Live Web App</h5>
-                    <p>Build an interactive web interface and launch it live online so anyone in the world can test and interact with your AI.</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="track-outcomes-box">
-                <h4>🏆 What Students Build:</h4>
-                <ul class="projects-built-list">
-                  <li><span class="proj-icon">🎯</span> <strong>Specialized AI Assistant:</strong> A custom-trained assistant answering deep domain questions.</li>
-                  <li><span class="proj-icon">🌐</span> <strong>Live Public Web App:</strong> A hosted website running your AI that you can share with colleges and recruiters.</li>
-                  <li><span class="proj-icon">📜</span> <strong>GitHub Portfolio &amp; LOR:</strong> Documented engineering portfolio and Letter of Recommendation from Rahul Chouhan.</li>
-                </ul>
-                <button class="btn btn-primary" style="width: 100%;" onclick="openApplyModal('Level 3: Advanced AI & Real Applications (Grades 10–12 & College)')">
-                  Apply for Level 3 &rarr;
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Interactive AI Playground (Amendment - Live Demo on Page)
-         =================================================================== -->
-    <section class="section section-alt" id="playground">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Try It Live</span>
-          <h2 class="section-title">Experience What Students Learn to Build</h2>
-          <p class="section-subtitle">
-            Don't just read about AI. Interact with our live simulated AI widgets below to see how our students program models!
-          </p>
-        </div>
-
-        <div class="playground-wrapper">
-          <div class="playground-header">
-            <div class="playground-title">
-              <span>⚡</span> Anderson Labs Interactive Mini-Lab
-            </div>
-            <div class="playground-tabs">
-              <button class="playground-tab-btn active" data-tab="tab-vision" onclick="switchPlaygroundTab('tab-vision')">
-                📷 Computer Vision
-              </button>
-              <button class="playground-tab-btn" data-tab="tab-prompt" onclick="switchPlaygroundTab('tab-prompt')">
-                ✍️ Prompt Studio
-              </button>
-              <button class="playground-tab-btn" data-tab="tab-sentiment" onclick="switchPlaygroundTab('tab-sentiment')">
-                😊 Sentiment Engine
-              </button>
-            </div>
-          </div>
-
-          <div class="playground-body">
-            <!-- Tab 1: Vision Demo -->
-            <div class="demo-tab-panel active" id="tab-vision">
-              <div class="vision-demo-grid">
-                <div>
-                  <h4 style="margin-bottom: 8px;">1. Select an object for the AI camera:</h4>
-                  <p style="font-size: 0.9rem; color: var(--color-slate-600); margin-bottom: 16px;">
-                    Our students write Python and block code to classify webcam objects with neural probability.
-                  </p>
-
-                  <div class="vision-sample-selector">
-                    <button class="vision-item-btn selected" onclick="classifyObject('robot')">
-                      <span class="vision-item-emoji">🤖</span>
-                      <span class="vision-item-label">Robot Toy</span>
-                    </button>
-                    <button class="vision-item-btn" onclick="classifyObject('laptop')">
-                      <span class="vision-item-emoji">💻</span>
-                      <span class="vision-item-label">Laptop</span>
-                    </button>
-                    <button class="vision-item-btn" onclick="classifyObject('book')">
-                      <span class="vision-item-emoji">📖</span>
-                      <span class="vision-item-label">AI Book</span>
-                    </button>
-                    <button class="vision-item-btn" onclick="classifyObject('rocket')">
-                      <span class="vision-item-emoji">🚀</span>
-                      <span class="vision-item-label">Rocket Model</span>
-                    </button>
-                    <button class="vision-item-btn" onclick="classifyObject('apple')">
-                      <span class="vision-item-emoji">🍎</span>
-                      <span class="vision-item-label">Apple</span>
-                    </button>
-                    <button class="vision-item-btn" onclick="classifyObject('telescope')">
-                      <span class="vision-item-emoji">🔭</span>
-                      <span class="vision-item-label">Telescope</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="vision-result-card">
-                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--brand-blue);">Model: ResNet-Kids v2</span>
-                    <span style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 700;">● Online & Inferring</span>
-                  </div>
-
-                  <div style="text-align: center; padding: 20px 0;">
-                    <div id="vision-selected-emoji" style="font-size: 4.5rem; line-height: 1; margin-bottom: 8px;">🤖</div>
-                    <div id="vision-top-prediction" style="font-size: 1.3rem; font-weight: 900; color: var(--brand-navy);">Robot Toy Detected</div>
-                    <div id="vision-top-desc" style="font-size: 0.85rem; color: var(--color-slate-600);">Features: Metallic edges, symmetric joints, antenna</div>
-                  </div>
-
-                  <div class="confidence-bar-wrap">
-                    <div class="confidence-row">
-                      <div class="confidence-labels">
-                        <span id="label-1">Robot Toy</span>
-                        <span id="score-1">98.4%</span>
-                      </div>
-                      <div class="confidence-track">
-                        <div class="confidence-fill" id="bar-1" style="width: 98.4%; background: var(--brand-blue);"></div>
-                      </div>
-                    </div>
-
-                    <div class="confidence-row">
-                      <div class="confidence-labels">
-                        <span id="label-2">Mechanical Part</span>
-                        <span id="score-2">1.2%</span>
-                      </div>
-                      <div class="confidence-track">
-                        <div class="confidence-fill" id="bar-2" style="width: 1.2%; background: var(--color-slate-400);"></div>
-                      </div>
-                    </div>
-
-                    <div class="confidence-row">
-                      <div class="confidence-labels">
-                        <span id="label-3">Other Object</span>
-                        <span id="score-3">0.4%</span>
-                      </div>
-                      <div class="confidence-track">
-                        <div class="confidence-fill" id="bar-3" style="width: 0.4%; background: var(--color-slate-300);"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 2: Prompt Studio Demo -->
-            <div class="demo-tab-panel" id="tab-prompt">
-              <div class="prompt-demo-box">
-                <div>
-                  <h4 style="margin-bottom: 6px;">Prompt Crafting & Safety Lab</h4>
-                  <p style="font-size: 0.9rem; color: var(--color-slate-600);">
-                    Kids learn how system instructions, temperature, and prompt structure shape AI reasoning safely.
-                  </p>
-                </div>
-
-                <div class="prompt-chips">
-                  <button class="prompt-chip-btn" onclick="setPromptExample('Write a poem about a Mars Rover coding in Python')">
-                    🪐 Mars Rover Poem
-                  </button>
-                  <button class="prompt-chip-btn" onclick="setPromptExample('Explain gravity to an 8-year-old like an astronaut')">
-                    🚀 Astronaut Gravity Explainer
-                  </button>
-                  <button class="prompt-chip-btn" onclick="setPromptExample('Design an eco-friendly drone that plants tree seeds')">
-                    🌱 Eco Tree Drone Idea
-                  </button>
-                </div>
-
-                <div class="prompt-input-row">
-                  <input type="text" id="user-prompt-input" placeholder="Type or click a prompt above..." value="Write a poem about a Mars Rover coding in Python">
-                  <button class="btn btn-primary" onclick="simulatePromptGeneration()">Generate</button>
-                </div>
-
-                <div class="prompt-output-preview" id="prompt-output">
-                  <div style="text-align: left; width: 100%;">
-                    <div style="font-weight: 800; color: var(--brand-navy); margin-bottom: 6px;">🤖 Generated by Anderson Labs Kid-Model:</div>
-                    <div id="prompt-output-text" style="color: var(--color-slate-700); font-family: monospace; font-size: 0.9rem; line-height: 1.6;">
-                      Across the red Martian dunes so vast,<br>
-                      I debug my wheels from the sandy blast.<br>
-                      <code>import curiosity as dream</code><br>
-                      <code>while True: solar_power.stream()</code><br>
-                      Exploring the stars with Python code,<br>
-                      Making tomorrow a brighter road! 🌟
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Tab 3: Sentiment Engine Demo -->
-            <div class="demo-tab-panel" id="tab-sentiment">
-              <div class="sentiment-demo-box">
-                <div>
-                  <h4 style="margin-bottom: 6px;">Natural Language Sentiment Analyzer</h4>
-                  <p style="font-size: 0.9rem; color: var(--color-slate-600);">
-                    Type a message below to test how our student-built NLP models gauge emotion and tone.
-                  </p>
-                </div>
-
-                <div class="prompt-input-row">
-                  <input type="text" id="sentiment-input" placeholder="Type something, e.g., 'I built my very first AI robot today and I love it!'" value="I built my very first AI robot today and I love it!" oninput="analyzeSentiment()">
-                </div>
-
-                <div class="sentiment-meter">
-                  <div class="sentiment-state" id="sentiment-sad">
-                    <span class="sentiment-emoji">😢</span>
-                    <span class="sentiment-label" style="color: var(--accent-coral);">Negative</span>
-                  </div>
-                  <div class="sentiment-state" id="sentiment-neutral">
-                    <span class="sentiment-emoji">😐</span>
-                    <span class="sentiment-label" style="color: var(--color-slate-600);">Neutral</span>
-                  </div>
-                  <div class="sentiment-state active" id="sentiment-happy">
-                    <span class="sentiment-emoji">🤩</span>
-                    <span class="sentiment-label" style="color: var(--accent-emerald);">Super Positive!</span>
-                  </div>
-                </div>
-
-                <div id="sentiment-explanation" style="font-size: 0.9rem; text-align: center; color: var(--color-slate-600); font-weight: 600;">
-                  Identified positive emotional tokens: <span style="color: var(--accent-emerald); font-weight: 800;">"built", "love"</span> (99% confidence score).
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Find Your Child's AI Path (Interactive Quiz - Amendment)
-         =================================================================== -->
-    <section class="section" id="path-quiz">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Personalized Path</span>
-          <h2 class="section-title">Find the Perfect AI Learning Track</h2>
-          <p class="section-subtitle">
-            Answer 3 quick questions to discover the ideal course track, project roadmap, and batch schedule for your child.
-          </p>
-        </div>
-
-        <div class="quiz-container">
-          <div class="quiz-progress-bar">
-            <div class="quiz-progress-fill" id="quiz-progress" style="width: 33%;"></div>
-          </div>
-
-          <!-- Step 1: Grade -->
-          <div class="quiz-step active" id="quiz-step-1">
-            <h3 style="font-size: 1.4rem; text-align: center; margin-bottom: 8px;">Step 1: Which school grade is your child in?</h3>
-            <p style="text-align: center; font-size: 0.95rem; color: var(--color-slate-600);">Select current grade level:</p>
-            
-            <div class="quiz-options-grid">
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('grade', 'Grades 3–5')">
-                <div class="quiz-option-icon">🌱</div>
-                <div class="quiz-option-title">Grades 3 to 5</div>
-                <div class="quiz-option-sub">Ages 8–10 • Elementary</div>
-              </div>
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('grade', 'Grades 6–8')">
-                <div class="quiz-option-icon">⚡</div>
-                <div class="quiz-option-title">Grades 6 to 8</div>
-                <div class="quiz-option-sub">Ages 11–13 • Middle School</div>
-              </div>
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('grade', 'Grades 9–12')">
-                <div class="quiz-option-icon">🚀</div>
-                <div class="quiz-option-title">Grades 9 to 12</div>
-                <div class="quiz-option-sub">Ages 14–18 • High School</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 2: Experience -->
-          <div class="quiz-step" id="quiz-step-2">
-            <h3 style="font-size: 1.4rem; text-align: center; margin-bottom: 8px;">Step 2: Prior coding or tech experience?</h3>
-            <p style="text-align: center; font-size: 0.95rem; color: var(--color-slate-600);">Zero background is 100% welcome!</p>
-            
-            <div class="quiz-options-grid">
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('exp', 'Complete Beginner')">
-                <div class="quiz-option-icon">🐣</div>
-                <div class="quiz-option-title">Complete Beginner</div>
-                <div class="quiz-option-sub">Never wrote a line of code</div>
-              </div>
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('exp', 'Some Block/Scratch')">
-                <div class="quiz-option-icon">🧩</div>
-                <div class="quiz-option-title">Some Scratch / Blocks</div>
-                <div class="quiz-option-sub">Familiar with visual logic</div>
-              </div>
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('exp', 'Python or Text Code')">
-                <div class="quiz-option-icon">💻</div>
-                <div class="quiz-option-title">Has Tried Python / Text</div>
-                <div class="quiz-option-sub">Knows basic syntax & loops</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 3: Passion -->
-          <div class="quiz-step" id="quiz-step-3">
-            <h3 style="font-size: 1.4rem; text-align: center; margin-bottom: 8px;">Step 3: What excites your child the most?</h3>
-            <p style="text-align: center; font-size: 0.95rem; color: var(--color-slate-600);">We customize project topics to their true interests:</p>
-            
-            <div class="quiz-options-grid">
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('passion', 'Gaming & Animation')">
-                <div class="quiz-option-icon">🎮</div>
-                <div class="quiz-option-title">Gaming & Animation</div>
-                <div class="quiz-option-sub">Building AI games & bots</div>
-              </div>
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('passion', 'Robotics & Vision')">
-                <div class="quiz-option-icon">🤖</div>
-                <div class="quiz-option-title">Robotics & Vision</div>
-                <div class="quiz-option-sub">Smart cameras & sensors</div>
-              </div>
-              <div class="quiz-option-btn" onclick="selectQuizAnswer('passion', 'Math, Science & AI Apps')">
-                <div class="quiz-option-icon">🔬</div>
-                <div class="quiz-option-title">Science & Real Apps</div>
-                <div class="quiz-option-sub">Solving real-world problems</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step 4: Result -->
-          <div class="quiz-step" id="quiz-result">
-            <div class="quiz-result-card">
-              <span class="quiz-result-badge">🎯 Tailored Recommendation</span>
-              <h3 class="quiz-result-title" id="quiz-recommended-track">Recommended: AI Builders Track</h3>
-              <p class="quiz-result-desc" id="quiz-recommended-desc">
-                Based on your child's age and interest in gaming & robotics, they'll thrive in our hands-on Python and Computer Vision curriculum, building real AI games and gesture controllers.
-              </p>
-              <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-                <button class="btn btn-primary btn-lg" onclick="openTrialModalFromQuiz()">
-                  Book Free Trial For This Track
-                </button>
-                <button class="btn btn-secondary" onclick="resetQuiz()">
-                  🔄 Retake Quiz
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Student Project Showcase ("Turn Ideas into Working Solutions")
-         =================================================================== -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Student Hall of Fame</span>
-          <h2 class="section-title">Built by Anderson Labs Students</h2>
-          <p class="section-subtitle">
-            Here are actual capstone projects designed, coded, and deployed by our young learners after completing their courses.
-          </p>
-        </div>
-
-        <div class="projects-grid">
-          <!-- Project 1 -->
-          <div class="project-card">
-            <div class="project-img-box" style="background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);">
-              <span class="project-emoji-hero">♻️</span>
-              <span class="project-grade-pill">Grade 5 • Aarav S.</span>
-            </div>
-            <div class="project-card-body">
-              <h4 class="project-title">EcoSort AI</h4>
-              <div class="project-author">Trained with 120 custom image samples</div>
-              <p class="project-desc">
-                An automatic recycling assistant that detects paper, glass, plastic, and wet waste via webcam and tells you which bin to toss it into!
-              </p>
-              <div class="project-tech-tags">
-                <span class="project-tag">Teachable Machine</span>
-                <span class="project-tag">Scratch AI</span>
-                <span class="project-tag">Computer Vision</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2 -->
-          <div class="project-card">
-            <div class="project-img-box" style="background: linear-gradient(135deg, #065F46 0%, #10B981 100%);">
-              <span class="project-emoji-hero">🎮</span>
-              <span class="project-grade-pill">Grade 7 • Kabir M.</span>
-            </div>
-            <div class="project-card-body">
-              <h4 class="project-title">FaceGesture Flappy Bird</h4>
-              <div class="project-author">OpenCV + MediaPipe + Python</div>
-              <p class="project-desc">
-                A hands-free video game where you flap the bird by opening and closing your hand in front of the laptop camera with zero latency.
-              </p>
-              <div class="project-tech-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">OpenCV</span>
-                <span class="project-tag">MediaPipe</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3 -->
-          <div class="project-card">
-            <div class="project-img-box" style="background: linear-gradient(135deg, #701A75 0%, #D946EF 100%);">
-              <span class="project-emoji-hero">📚</span>
-              <span class="project-grade-pill">Grade 4 • Ananya P.</span>
-            </div>
-            <div class="project-card-body">
-              <h4 class="project-title">StoryGenie Studio</h4>
-              <div class="project-author">Kid-Safe LLM + Voice Synthesis</div>
-              <p class="project-desc">
-                An interactive bedtime story creator where kids choose the hero, setting, and dilemma, and the AI weaves a personalized narrated chapter.
-              </p>
-              <div class="project-tech-tags">
-                <span class="project-tag">Prompt Engineering</span>
-                <span class="project-tag">Speech API</span>
-                <span class="project-tag">Creative Writing</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4 -->
-          <div class="project-card">
-            <div class="project-img-box" style="background: linear-gradient(135deg, #831843 0%, #F43F5E 100%);">
-              <span class="project-emoji-hero">🩺</span>
-              <span class="project-grade-pill">Grade 11 • Rohan K.</span>
-            </div>
-            <div class="project-card-body">
-              <h4 class="project-title">Pneumonia X-Ray Classifier</h4>
-              <div class="project-author">Scikit-Learn + Convolutional Model</div>
-              <p class="project-desc">
-                A high school science fair winner achieving 94.2% accuracy in distinguishing healthy lung X-rays from bacterial pneumonia datasets.
-              </p>
-              <div class="project-tech-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">PyTorch Basics</span>
-                <span class="project-tag">Kaggle Dataset</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Why Parents Trust Us & Safety
-         =================================================================== -->
-    <section class="section" id="why-us">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Safety & Quality</span>
-          <h2 class="section-title">The Anderson Labs Difference</h2>
-          <p class="section-subtitle">
-            We don't teach passive screen-scrolling or drag-and-drop fluff. We mentor the next generation of responsible builders.
-          </p>
-        </div>
-
-        <div class="trust-grid">
-          <div class="trust-card">
-            <div class="trust-icon" style="background: #EFF6FF; color: #1D4ED8;">👥</div>
-            <h4>Small Batch Focus (10 Students)</h4>
-            <p>Every student receives individual attention, immediate live code debugging, and tailored coaching from their instructor.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon" style="background: #FEF3C7; color: #D97706;">🛡️</div>
-            <h4>COPPA & Kid-Safe AI Sandboxes</h4>
-            <p>Zero advertisements, strictly moderated prompts, and private isolated cloud environments that protect your child's data.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon" style="background: #D1FAE5; color: #059669;">⭐</div>
-            <h4>Ethics & Responsible AI</h4>
-            <p>Every course integrates critical lessons on deepfakes, copyright, bias, digital well-being, and using tech for positive social good.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon" style="background: #F3E8FF; color: #7E22CE;">📜</div>
-            <h4>Recognized Certificates & Portfolios</h4>
-            <p>Students graduate with a hosted digital portfolio link and verifiable certificate to boost school STEM resumes and university essays.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon" style="background: #FEE2E2; color: #DC2626;">👨‍🏫</div>
-            <h4>Vetted STEM Educators</h4>
-            <p>Our educators are passionate computer scientists and engineers trained in pedagogy, patience, and encouraging young minds.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon" style="background: #E0F2FE; color: #0284C7;">🤝</div>
-            <h4>100% Satisfaction Guarantee</h4>
-            <p>If you or your child don't love the first 3 sessions, we refund 100% of your course fee—no questions asked.</p>
-          </div>
-        </div>
-
-        <!-- Parent Testimonials -->
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <p class="testimonial-quote">
-              "My son was glued to YouTube and mobile games. Anderson Labs redirected that curiosity into programming his own games. Now he explains neural networks to me at dinner!"
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">P</div>
-              <div>
-                <div class="author-name">Priya Sundaram</div>
-                <div class="author-info">Mother of Arjun (Grade 5, Bangalore)</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <p class="testimonial-quote">
-              "The small batch of 10 students is a game changer. The instructor takes time to fix syntax errors patiently. My daughter went from total beginner to writing Python OpenCV gesture controls in 3 months."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">V</div>
-              <div>
-                <div class="author-name">Vikram Malhotra</div>
-                <div class="author-info">Father of Rhea (Grade 8, Mumbai)</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="testimonial-stars">★★★★★</div>
-            <p class="testimonial-quote">
-              "As a software engineer myself, I was impressed by their curriculum. They don't just use buzzwords—they actually teach Python data science, linear models, and ethical AI."
-            </p>
-            <div class="testimonial-author">
-              <div class="author-avatar">S</div>
-              <div>
-                <div class="author-name">Suresh Nair</div>
-                <div class="author-info">Parent of Advait (Grade 10, Delhi NCR)</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Meet the Founder & Startup Ecosystem Journey
-         =================================================================== -->
-    <section class="section section-alt" id="founder">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Leadership &amp; Ecosystem</span>
-          <h2 class="section-title">Meet the Founder Behind Anderson Labs</h2>
-          <p class="section-subtitle">
-            Led by an educator, published tech writer, and active voice in India's startup &amp; venture ecosystem.
-          </p>
-        </div>
-
-        <!-- Founder Spotlight Card (#1 + #6) -->
-        <div class="founder-spotlight-card">
-          <div class="founder-portrait-wrap">
-            <img
-              src="assets/founder/founder_portrait.jpg"
-              alt="Rahul Chouhan — Founder, Anderson Labs"
-              class="founder-portrait-img"
-              onclick="openGalleryLightbox('assets/founder/founder_portrait.jpg', 'Rahul Chouhan — Founder', 'Founder of Anderson Labs — Empowering young minds with practical AI education.')"
-            >
-            <div class="founder-role-float">Founder • Anderson Labs</div>
-          </div>
-
-          <div class="founder-bio-col">
-            <h3>Rahul Chouhan</h3>
-            <div class="founder-title-line">Founder, Anderson Labs &amp; AI Educator</div>
-            <p class="founder-bio-text">
-              On a mission to turn school and college students in India from passive technology consumers into confident builders. Beyond mentoring students at Anderson Labs, Rahul actively engages with college campuses through the <strong>Ideabaaz (Zee TV)</strong> initiative and collaborates with founders, accelerators, and venture investors across India.
-            </p>
-
-            <div class="founder-credentials-row">
-              <span class="founder-cred-chip">🚀 Founder, Anderson Labs</span>
-              <span class="founder-cred-chip">📺 Ideabaaz (Zee TV) College Presenter</span>
-              <span class="founder-cred-chip">✍️ Published Technology Author</span>
-              <span class="founder-cred-chip">🤝 Startup &amp; VC Ecosystem</span>
-            </div>
-
-            <!-- Featured Published Article (#6) -->
-            <div
-              class="founder-article-feature"
-              onclick="openGalleryLightbox('assets/founder/article_tech_day.jpg', 'National Technology Day — Published Article', 'Authored by Rahul Chouhan: &quot;National Technology Day: The Oxygen of Present and Future.&quot;')"
-              role="button"
-              tabindex="0"
-            >
-              <img src="assets/founder/article_tech_day.jpg" alt="National Technology Day article by Rahul Chouhan" class="article-thumb-mini">
-              <div>
-                <div style="font-size: 0.78rem; font-weight: 800; color: var(--brand-blue); text-transform: uppercase;">Featured Publication</div>
-                <div style="font-weight: 800; color: var(--brand-navy); font-size: 0.98rem;">"National Technology Day — The Oxygen of Present and Future"</div>
-                <div style="font-size: 0.82rem; color: var(--color-slate-600);">Authored by Rahul Chouhan • Click to view full article &rarr;</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Founder Manifesto Quote -->
-        <div class="founder-manifesto-quote">
-          <p>"Every student today knows how to ask ChatGPT for homework answers. But the students who will lead tomorrow are the ones who understand how to build and train the AI themselves. You don't need a supercomputer or a Silicon Valley lab — with a simple laptop, free cloud tools, and the right guidance, any curious young mind can train real AI."</p>
-          <div class="quote-author">— Rahul Chouhan, Founder &amp; AI Educator</div>
-        </div>
-
-        <!-- College Sessions: Zee TV Show - Ideabaaz (#7, #9, #10, #11) -->
-        <div class="journey-sub-header">
-          <div>
-            <h3>📺 Zee TV Show — Ideabaaz Presentations in College</h3>
-            <p>Presenting on stage, being felicitated, and mentoring student innovators during college sessions.</p>
-          </div>
-        </div>
-
-        <div class="college-gallery-grid">
-          <div class="gallery-photo-card" onclick="openGalleryLightbox('assets/founder/pimr_podium.jpg', 'Ideabaaz (Zee TV) College Presentation', 'Rahul Chouhan presenting on stage during the Zee TV Show — Ideabaaz session in college.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/pimr_podium.jpg" alt="Rahul Chouhan speaking at Ideabaaz college presentation">
-              <span class="gallery-role-badge">Speaker • Ideabaaz</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Keynote at College Session</h4>
-              <p>Zee TV Show — Ideabaaz presentation in college, inspiring young innovators.</p>
-            </div>
-          </div>
-
-          <div class="gallery-photo-card" onclick="openGalleryLightbox('assets/founder/pimr_stage_memento.jpg', 'Ideabaaz (Zee TV) College Session', 'Receiving a token of appreciation on stage during the Ideabaaz college presentation.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/pimr_stage_memento.jpg" alt="Rahul Chouhan on stage at Ideabaaz college event">
-              <span class="gallery-role-badge">Stage Honor</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Stage Felicitation</h4>
-              <p>Recognized on stage at the Zee TV Show — Ideabaaz college presentation.</p>
-            </div>
-          </div>
-
-          <div class="gallery-photo-card" onclick="openGalleryLightbox('assets/founder/pimr_mentoring_1.jpg', 'Mentoring Students — Ideabaaz College Session', 'One-on-one discussion with college students after the Ideabaaz presentation.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/pimr_mentoring_1.jpg" alt="Rahul Chouhan mentoring students after presentation">
-              <span class="gallery-role-badge">Mentorship</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Student Mentorship</h4>
-              <p>Guiding aspiring builders on turning ideas into real-world ventures.</p>
-            </div>
-          </div>
-
-          <div class="gallery-photo-card" onclick="openGalleryLightbox('assets/founder/pimr_mentoring_2.jpg', 'Interactive Q&amp;A — Ideabaaz College Session', 'Listening to student startup pitches and answering questions post-session.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/pimr_mentoring_2.jpg" alt="Rahul Chouhan engaging with students in Q&amp;A">
-              <span class="gallery-role-badge">Campus Q&amp;A</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Interactive Q&amp;A</h4>
-              <p>Brainstorming startup concepts with curious minds on campus.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Ecosystem, Founders & Investors (#15, #17, #18, #19, #20, #21, #22, #23, #24) -->
-        <div class="journey-sub-header">
-          <div>
-            <h3>🤝 Founders, Accelerators &amp; Investor Network</h3>
-            <p>Connecting Anderson Labs with India's leading aerospace pioneers, startup leaders, and venture investors.</p>
-          </div>
-          <div class="journey-filter-pills">
-            <button class="journey-filter-btn active" onclick="filterEcosystem('all', this)">All (9)</button>
-            <button class="journey-filter-btn" onclick="filterEcosystem('founder', this)">Founders &amp; Teams</button>
-            <button class="journey-filter-btn" onclick="filterEcosystem('investor', this)">Investors &amp; VCs</button>
-          </div>
-        </div>
-
-        <div class="ecosystem-gallery-grid" id="ecosystem-grid">
-          <!-- #15 -->
-          <div class="gallery-photo-card" data-category="founder" onclick="openGalleryLightbox('assets/founder/net_skyroot_ceo.jpg', 'With Skyroot Aerospace CEO', 'Rahul Chouhan (Founder, Anderson Labs) with the CEO of Skyroot Aerospace.')">
-            <div class="gallery-photo-frame frame-tall">
-              <img src="assets/founder/net_skyroot_ceo.jpg" alt="Rahul Chouhan with Skyroot Aerospace CEO">
-              <span class="gallery-role-badge">Aerospace Leader</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>With Skyroot Aerospace CEO</h4>
-              <p>Representing Anderson Labs in conversation with India's private space-tech leadership.</p>
-            </div>
-          </div>
-
-          <!-- #17 -->
-          <div class="gallery-photo-card card-wide" data-category="founder" onclick="openGalleryLightbox('assets/founder/net_ideabaaz_founder.jpg', 'With Founder — Ideabaaz', 'Rahul Chouhan with the Founder of Ideabaaz (Zee TV) at MP Startup Summit.')">
-            <div class="gallery-photo-frame frame-landscape">
-              <img src="assets/founder/net_ideabaaz_founder.jpg" alt="Rahul Chouhan with Founder of Ideabaaz">
-              <span class="gallery-role-badge">Founder Connect</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>With Founder — Ideabaaz</h4>
-              <p>Collaborating alongside the Founder of Ideabaaz (Zee TV) at Startup Summit.</p>
-            </div>
-          </div>
-
-          <!-- #18 -->
-          <div class="gallery-photo-card" data-category="investor" onclick="openGalleryLightbox('assets/founder/net_archana_jagidar.jpg', 'With Archana Jagidar, Investor', 'Rahul Chouhan with Investor Archana Jagidar at the startup conference.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/net_archana_jagidar.jpg" alt="Rahul Chouhan with Archana Jagidar, Investor">
-              <span class="gallery-role-badge">Investor</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>With Archana Jagidar, Investor</h4>
-              <p>Exchanging perspectives on early-stage startups and future-ready education.</p>
-            </div>
-          </div>
-
-          <!-- #19 -->
-          <div class="gallery-photo-card card-wide" data-category="founder" onclick="openGalleryLightbox('assets/founder/net_ideabaaz_team.jpg', 'With the Ideabaaz Team', 'Rahul Chouhan with the Ideabaaz (Zee TV) core team.')">
-            <div class="gallery-photo-frame frame-landscape">
-              <img src="assets/founder/net_ideabaaz_team.jpg" alt="Rahul Chouhan with Ideabaaz Team">
-              <span class="gallery-role-badge">Ideabaaz Team</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Ideabaaz Team</h4>
-              <p>Together with the Ideabaaz (Zee TV) team driving India's startup storytelling.</p>
-            </div>
-          </div>
-
-          <!-- #20 -->
-          <div class="gallery-photo-card" data-category="founder" onclick="openGalleryLightbox('assets/founder/net_gsf_academy.jpg', 'With GSF Founders Academy', 'Rahul Chouhan networking with GSF Founders Academy leadership.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/net_gsf_academy.jpg" alt="Rahul Chouhan with GSF Founders Academy">
-              <span class="gallery-role-badge">GSF Academy</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>With GSF Founders Academy</h4>
-              <p>Building connections within the GSF Founders Academy startup ecosystem.</p>
-            </div>
-          </div>
-
-          <!-- #21 -->
-          <div class="gallery-photo-card" data-category="investor" onclick="openGalleryLightbox('assets/founder/net_ideabaaz_investor.jpg', 'With Ideabaaz (Zee TV Show) Investor', 'Rahul Chouhan with an investor from the Ideabaaz (Zee TV Show).')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/net_ideabaaz_investor.jpg" alt="Rahul Chouhan with Ideabaaz Zee TV Show Investor">
-              <span class="gallery-role-badge">Zee TV Investor</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Ideabaaz (Zee TV Show) Investor</h4>
-              <p>Engaging with venture backers featured on the Ideabaaz (Zee TV) show.</p>
-            </div>
-          </div>
-
-          <!-- #22 -->
-          <div class="gallery-photo-card" data-category="investor" onclick="openGalleryLightbox('assets/founder/net_eximus_ventures.jpg', 'With Investor — Eximus Ventures', 'Rahul Chouhan (Anderson Labs) with an investor from Eximus Ventures.')">
-            <div class="gallery-photo-frame frame-tall">
-              <img src="assets/founder/net_eximus_ventures.jpg" alt="Rahul Chouhan with Eximus Ventures Investor">
-              <span class="gallery-role-badge">Eximus Ventures</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>With Investor (Eximus Ventures)</h4>
-              <p>Representing Anderson Labs in dialogue with Eximus Ventures.</p>
-            </div>
-          </div>
-
-          <!-- #23 -->
-          <div class="gallery-photo-card" data-category="investor" onclick="openGalleryLightbox('assets/founder/net_ian_investor.jpg', 'With Investor — Indian Angel Network', 'Rahul Chouhan (Anderson Labs) with an investor from Indian Angel Network.')">
-            <div class="gallery-photo-frame frame-portrait">
-              <img src="assets/founder/net_ian_investor.jpg" alt="Rahul Chouhan with Indian Angel Network Investor">
-              <span class="gallery-role-badge">Indian Angel Network</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>Investor (Indian Angel Network)</h4>
-              <p>Representing Anderson Labs alongside Indian Angel Network leadership.</p>
-            </div>
-          </div>
-
-          <!-- #24 -->
-          <div class="gallery-photo-card" data-category="investor" onclick="openGalleryLightbox('assets/founder/net_investor_museo.jpg', 'With Startup Investor', 'Rahul Chouhan connecting with angel & venture investors.')">
-            <div class="gallery-photo-frame frame-tall">
-              <img src="assets/founder/net_investor_museo.jpg" alt="Rahul Chouhan with Startup Investor">
-              <span class="gallery-role-badge">Investor</span>
-            </div>
-            <div class="gallery-card-caption">
-              <h4>With Startup Investor</h4>
-              <p>Discussing AI education, EdTech scale, and youth innovation.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         FAQs
-         =================================================================== -->
-    <section class="section" id="faqs">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Common Questions</span>
-          <h2 class="section-title">Frequently Asked Questions</h2>
-          <p class="section-subtitle">
-            Everything parents need to know about our batches, prerequisites, hardware, and safety.
-          </p>
-        </div>
-
-        <div class="faq-wrap">
-          <div class="faq-item">
-            <button class="faq-question-btn" onclick="toggleFaq(this)">
-              <span>Does my child need prior coding or math knowledge?</span>
-              <span class="faq-chevron">▼</span>
-            </button>
-            <div class="faq-answer">
-              <p>Not at all! Our foundational tracks (Grades 3 to 5 and 6 to 8) start from ground zero with intuitive visual examples, block logic, and step-by-step guidance. For older students in Grades 9–12 with prior experience, we offer accelerated tracks.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question-btn" onclick="toggleFaq(this)">
-              <span>What computer or hardware do we need at home?</span>
-              <span class="faq-chevron">▼</span>
-            </button>
-            <div class="faq-answer">
-              <p>A standard laptop or desktop computer (Windows, Mac, or Chromebook) with a reliable internet connection, working webcam, and microphone. All software and programming tools used in class are 100% free and cloud-accessible.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question-btn" onclick="toggleFaq(this)">
-              <span>How are classes scheduled? What if my child misses a class?</span>
-              <span class="faq-chevron">▼</span>
-            </button>
-            <div class="faq-answer">
-              <p>We offer flexible batch slots on weekends (Saturday/Sunday mornings & afternoons) as well as weekday evenings after school hours. If your child misses a session, full class recordings and 1-on-1 makeup doubt-clearing sessions are included.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question-btn" onclick="toggleFaq(this)">
-              <span>What is covered in the Free 45-Minute Trial Class?</span>
-              <span class="faq-chevron">▼</span>
-            </button>
-            <div class="faq-answer">
-              <p>In the trial, an expert Anderson Labs mentor meets 1-on-1 with you and your child. Your child will train their very first interactive AI model live during the session! The instructor will also assess their current level and share a personalized curriculum roadmap.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question-btn" onclick="toggleFaq(this)">
-              <span>How do you handle AI ethics and child safety?</span>
-              <span class="faq-chevron">▼</span>
-            </button>
-            <div class="faq-answer">
-              <p>Child safety is central to Anderson Labs. We teach in walled, safe sandboxes with strict content filters. We also instill critical digital citizenship habits: never sharing personal information with LLMs, recognizing manipulated media, and understanding ethical boundaries.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         Summit CTA Banner (Poster Theme: "Learn Today. Lead Tomorrow.")
-         =================================================================== -->
-    <section class="summit-cta-section" id="summit">
-      <!-- Mountain SVG silhouette representing the climber at sunrise from the poster -->
-      <svg class="summit-mountain-decor" viewBox="0 0 1440 280" fill="none" preserveAspectRatio="none">
-        <path d="M0 280L160 210L320 250L540 160L720 220L920 130L1120 190L1300 110L1440 180V280H0Z" fill="#1E3A8A"/>
-        <path d="M0 280L240 230L480 260L760 190L1000 230L1240 170L1440 210V280H0Z" fill="#0B1E38"/>
-      </svg>
-
-      <div class="container summit-content">
-        <div class="summit-badge">🏔️ Learn Today • Lead Tomorrow</div>
-        <h2 class="summit-title">Give Your Child an Unfair Advantage in the AI Era</h2>
-        <p class="summit-subtitle">
-          Join hundreds of bright school kids who are already building real-world AI applications, coding in Python, and shaping tomorrow.
+        <h1 class="hero-title">
+          Train Your Own AI.<br>
+          <span class="gold-glow">On a Normal Laptop.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Anyone can type prompts into ChatGPT. At Anderson Labs, school and college students learn how to build, pre-train, and customize real AI models from scratch — powered entirely by a free Kaggle account and personal mentorship.
         </p>
 
-        <div class="summit-cta-buttons">
-          <button class="btn btn-primary btn-lg" onclick="openTrialModal()">
-            <span>Book Your Free 1:1 Trial Class</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-          <a href="https://wa.me/919644853833?text=Hi%20Anderson%20Labs%2C%20I'd%20like%20to%20know%20more%20about%20the%20AI%20course%20for%20my%20child." target="_blank" class="btn btn-secondary btn-lg" style="color: #0F172A; background: #25D366; border-color: #25D366;">
-            <span>💬 Chat on WhatsApp</span>
+        <div class="hero-cta-row">
+          <a href="#apply" class="btn btn-gold">
+            Apply for Next Batch of 10 &rarr;
           </a>
+          <button type="button" class="btn btn-outline" onclick="openPosterModal()">
+            View Official Poster
+          </button>
+        </div>
+
+        <!-- Minimalist Telemetry Strip -->
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <span class="mono telemetry-code">01 / HARDWARE</span>
+            <strong class="telemetry-val">Any Everyday Laptop</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="mono telemetry-code">02 / COMPUTE</span>
+            <strong class="telemetry-val">Free Kaggle Account</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="mono telemetry-code">03 / COHORT</span>
+            <strong class="telemetry-val">10 Students Only</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="mono telemetry-code">04 / LEARNERS</span>
+            <strong class="telemetry-val">Grades 3–12 &amp; College</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         Contact & Direct Reach Section (Poster Details)
-         =================================================================== -->
-    <section class="section contact-section" id="contact">
+    <!-- =================================================================
+         CURRICULUM & PATHWAY — Three Minimalist Training Tiers
+         ================================================================= -->
+    <section class="section" id="curriculum">
       <div class="container">
-        <div class="contact-card-main">
-          <!-- Left info side with poster details -->
-          <div class="contact-info-panel">
-            <div>
-              <h3>Get In Touch With Anderson Labs</h3>
-              <p>Have questions about batches, pricing, or custom school workshops? We’re always here to help.</p>
+        <div class="section-head section-head-split">
+          <div>
+            <span class="mono section-tag">TRAINING PATHWAYS</span>
+            <h2 class="section-title">From Curious Learner to AI Builder</h2>
+            <p class="section-desc">
+              Step-by-step hands-on courses designed around zero expensive hardware and real understanding.
+            </p>
+          </div>
+          <a href="assets/Anderson_Labs_Course_Syllabus.pdf" download="Anderson_Labs_Course_Syllabus.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            Download 1-Page Syllabus PDF &darr;
+          </a>
+        </div>
 
-              <div class="contact-channels-list">
-                <a href="tel:+919644853833" class="contact-channel-item">
-                  <div class="channel-icon">📞</div>
-                  <div>
-                    <div class="channel-label">Contact Phone / WhatsApp</div>
-                    <div class="channel-val">+91 9644853833</div>
-                  </div>
-                </a>
+        <div class="tracks-grid">
+          <!-- Track I -->
+          <article class="hud-card">
+            <div class="hud-top">
+              <span class="mono tier-badge">TIER 01 // PADAWAN</span>
+              <span class="mono batch-tag">BATCH: 10</span>
+            </div>
+            <h3>AI Foundations &amp; Coding</h3>
+            <p class="track-audience">School Kids (Grades 3–8) &amp; Beginners</p>
+            <ul class="clean-list">
+              <li>Basics of Artificial Intelligence &amp; Machine Learning</li>
+              <li>Age-appropriate Python &amp; problem-solving logic</li>
+              <li>Creative AI tools and hands-on mini projects</li>
+              <li>Ethics, safety &amp; responsible AI habits</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full" onclick="selectTrackAndScroll('Tier 01: AI Foundations & Coding (Grades 3–8)')">
+              Select This Track &rarr;
+            </button>
+          </article>
 
-                <a href="mailto:thisisrahu@gmail.com" class="contact-channel-item">
-                  <div class="channel-icon">✉️</div>
-                  <div>
-                    <div class="channel-label">Official Email</div>
-                    <div class="channel-val">thisisrahu@gmail.com</div>
-                  </div>
-                </a>
+          <!-- Track II -->
+          <article class="hud-card hud-card-featured">
+            <div class="hud-top">
+              <span class="mono tier-badge gold">TIER 02 // BUILDER</span>
+              <span class="mono batch-tag">BATCH: 10</span>
+            </div>
+            <h3>Build &amp; Train Your Own AI</h3>
+            <p class="track-audience">Middle &amp; High School (Grades 8–12)</p>
+            <ul class="clean-list">
+              <li>How modern neural networks &amp; transformers work</li>
+              <li>Pre-training &amp; post-training small million-parameter AI models from scratch</li>
+              <li>Setting up &amp; running real training on a free Kaggle account</li>
+              <li>Turn ideas into working projects on any normal laptop</li>
+            </ul>
+            <button type="button" class="btn btn-gold btn-full" onclick="selectTrackAndScroll('Tier 02: Build & Train Your Own AI (Grades 8–12)')">
+              Select This Track &rarr;
+            </button>
+          </article>
 
-                <div class="contact-channel-item">
-                  <div class="channel-icon">📍</div>
-                  <div>
-                    <div class="channel-label">Learning Modes</div>
-                    <div class="channel-val">100% Live Online Batches (Pan-India & Global)</div>
-                  </div>
-                </div>
+          <!-- Track III -->
+          <article class="hud-card">
+            <div class="hud-top">
+              <span class="mono tier-badge">TIER 03 // ARCHITECT</span>
+              <span class="mono batch-tag">BATCH: 10</span>
+            </div>
+            <h3>Customize Open AI Models</h3>
+            <p class="track-audience">Grades 10–12 &amp; College Innovators</p>
+            <ul class="clean-list">
+              <li>Fine-tuning open models (such as 1.5B parameter models) on free Kaggle GPUs</li>
+              <li>Customizing AI behavior for real-world domains</li>
+              <li>Testing, evaluating, and building clean applications</li>
+              <li>Preparation for higher studies, competitions &amp; future careers</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full" onclick="selectTrackAndScroll('Tier 03: Customize Open AI Models (Grades 10–12 & College)')">
+              Select This Track &rarr;
+            </button>
+          </article>
+        </div>
+
+        <!-- Minimalist 4 Pillars Strip -->
+        <div class="pillars-row">
+          <div class="pillar-item">
+            <span class="mono pillar-num">01</span>
+            <h4>Learn AI Step by Step</h4>
+            <p>Clear guidance from core foundations to working projects.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="mono pillar-num">02</span>
+            <h4>Build Real Projects</h4>
+            <p>Turn ideas into real solutions on your everyday laptop.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="mono pillar-num">03</span>
+            <h4>Problem-Solving Mindset</h4>
+            <p>Think critically and build independently with confidence.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="mono pillar-num">04</span>
+            <h4>Be Future Ready</h4>
+            <p>Skills built for higher studies, competitions, and beyond.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         LIVE IN-BROWSER MINI-AI TRAINER + KAGGLE WORKFLOW
+         ================================================================= -->
+    <section class="section section-border" id="live-demo">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">LIVE TRAINING LAB</span>
+          <h2 class="section-title">Watch a Tiny AI Learn in Real Time</h2>
+          <p class="section-desc">
+            Click below to run real neural weight updates directly in your browser. See how an AI goes from random letters to coherent words — and how students scale this on a free Kaggle account.
+          </p>
+        </div>
+
+        <div class="lab-grid">
+          <!-- Left: Real In-Browser Trainer -->
+          <div class="hud-card lab-terminal">
+            <div class="hud-top">
+              <span class="mono tier-badge gold">LIVE BROWSER TRAINER // REAL GRADIENT UPDATES</span>
+              <span class="mono batch-tag" id="trainer-status">READY</span>
+            </div>
+
+            <div class="trainer-controls">
+              <label for="trainer-corpus" class="mono trainer-label">TRAINING TEXT (EDIT OR TEST YOUR OWN):</label>
+              <textarea id="trainer-corpus" rows="3" spellcheck="false">small learners big dreams. learn today lead tomorrow. train your own ai on a normal laptop. build real models step by step with curiosity and code.</textarea>
+              <div class="trainer-btn-row">
+                <button type="button" class="btn btn-gold btn-sm" id="btn-train-ai" onclick="runLiveMiniTraining()">
+                  &#9654; Train Mini AI (600 Steps)
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="generateMoreSample()">
+                  Generate New Output
+                </button>
               </div>
             </div>
 
-            <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.85rem; color: #BAE6FD;">
-              <strong>Anderson Labs Motto:</strong> Empowering young minds with AI to turn ideas into working solutions.
+            <div class="trainer-metrics-row">
+              <div class="metric-pill">
+                <span class="mono metric-k">STEP</span>
+                <strong class="mono metric-v" id="trainer-step">0 / 600</strong>
+              </div>
+              <div class="metric-pill">
+                <span class="mono metric-k">TRAINING LOSS</span>
+                <strong class="mono metric-v gold" id="trainer-loss">—</strong>
+              </div>
+              <div class="metric-pill">
+                <span class="mono metric-k">COMPUTE USED</span>
+                <strong class="mono metric-v">Your Device CPU</strong>
+              </div>
+            </div>
+
+            <div class="loss-chart-wrap">
+              <canvas id="loss-chart-canvas" width="520" height="140" aria-label="Real-time training loss curve"></canvas>
+            </div>
+
+            <div class="trainer-output-box">
+              <span class="mono output-label">MODEL OUTPUT SAMPLE:</span>
+              <p class="mono output-text" id="trainer-output">Click "Train Mini AI" to watch untrained random text turn into learned phrases.</p>
             </div>
           </div>
 
-          <!-- Right: Direct Inquiry Form -->
-          <div class="contact-form-panel">
-            <h4 style="font-size: 1.4rem; color: var(--brand-navy); margin-bottom: 8px;">Request Course Brochure & Callback</h4>
-            <p style="font-size: 0.9rem; color: var(--color-slate-600); margin-bottom: 24px;">Fill this form and our academic counselor will connect with you within 2 business hours.</p>
+          <!-- Right: How Students Scale on Free Kaggle -->
+          <div class="hud-card kaggle-steps-card">
+            <div class="hud-top">
+              <span class="mono tier-badge">INSIDE CLASS // KAGGLE WORKFLOW</span>
+              <span class="mono batch-tag">₹0 CLOUD COST</span>
+            </div>
+            <h3>From Browser Toy to Real AI on Free Kaggle</h3>
+            <p class="kaggle-lead">
+              Your normal laptop acts as the control terminal while Kaggle provides free cloud GPUs in your web browser:
+            </p>
 
-            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)">
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label" for="inq-parent-name">Parent's Full Name *</label>
-                  <input type="text" id="inq-parent-name" class="form-input" placeholder="e.g. Anjali Sharma" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="inq-phone">Mobile / WhatsApp Number *</label>
-                  <input type="tel" id="inq-phone" class="form-input" placeholder="+91 9876543210" required>
+            <div class="kaggle-flow-list">
+              <div class="flow-step">
+                <span class="mono flow-num">01</span>
+                <div>
+                  <h4>Open Free Kaggle Account</h4>
+                  <p>Students sign into Kaggle in Chrome or Edge on any everyday Windows, Mac, or Chromebook laptop.</p>
                 </div>
               </div>
+              <div class="flow-step">
+                <span class="mono flow-num">02</span>
+                <div>
+                  <h4>Enable Free Cloud GPU</h4>
+                  <p>No expensive graphics cards needed — heavy matrix math runs remotely on Kaggle's free cloud hardware.</p>
+                </div>
+              </div>
+              <div class="flow-step">
+                <span class="mono flow-num">03</span>
+                <div>
+                  <h4>Pre-Train &amp; Customize Real Models</h4>
+                  <p>Students build small million-parameter models from scratch and fine-tune open 1.5B models on custom topics.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- =================================================================
+         MISSION & OFFICIAL POSTER — Verified Poster Showcase
+         ================================================================= -->
+    <section class="section section-border" id="mission">
+      <div class="container">
+        <div class="mission-grid">
+          <div class="mission-poster-wrap">
+            <button type="button" class="poster-frame-btn" onclick="openPosterModal()" aria-label="Expand Official Anderson Labs Poster">
+              <img src="assets/poster.jpg" alt="Anderson Labs Official Educational Poster" loading="lazy" decoding="async">
+              <span class="mono poster-caption-tag">OFFICIAL POSTER • CLICK TO EXPAND</span>
+            </button>
+          </div>
+
+          <div class="mission-copy">
+            <span class="mono section-tag">THE MISSION</span>
+            <h2 class="section-title">Small Learners. Big Dreams.</h2>
+            <p class="mission-text">
+              We teach Artificial Intelligence as a structured course to school-going kids and young builders so they can create technology instead of only scrolling through it.
+            </p>
+
+            <div class="mission-lists">
+              <div class="mission-list-box">
+                <h4 class="mono">WHO IS IT FOR?</h4>
+                <ul>
+                  <li>School-going kids (Grades 3 to 12)</li>
+                  <li>Curious minds &amp; college beginners</li>
+                  <li>Future builders</li>
+                </ul>
+              </div>
+              <div class="mission-list-box">
+                <h4 class="mono">WHAT YOU NEED</h4>
+                <ul>
+                  <li>Any normal everyday laptop</li>
+                  <li>A free Kaggle account (no GPU required)</li>
+                  <li>Curiosity to build your own AI</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FOUNDER & VERIFIED ECOSYSTEM ARCHIVE
+         ================================================================= -->
+    <section class="section" id="founder">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">FOUNDER &amp; JOURNEY</span>
+          <h2 class="section-title">Led by Rahul Chouhan</h2>
+          <p class="section-desc">
+            Founder of Anderson Labs, published technology writer, and active presenter across campus and startup ecosystems.
+          </p>
+        </div>
+
+        <!-- Founder Spotlight -->
+        <div class="founder-card hud-card">
+          <div class="founder-portrait-box" onclick="openLightbox('assets/founder/founder_portrait.jpg', 'Rahul Chouhan — Founder', 'Founder, Anderson Labs')">
+            <img src="assets/founder/founder_portrait.jpg" alt="Rahul Chouhan — Founder, Anderson Labs" loading="lazy" decoding="async">
+            <span class="mono photo-tag">FOUNDER • ANDERSON LABS</span>
+          </div>
+
+          <div class="founder-info">
+            <h3>Rahul Chouhan</h3>
+            <p class="founder-role mono">FOUNDER, ANDERSON LABS</p>
+            <p class="founder-bio">
+              Rahul founded Anderson Labs to give young students the power to build and train AI themselves — using only an everyday laptop and free cloud compute. Beyond mentoring batches of 10 students, he presents at college campuses through the <strong>Ideabaaz (Zee TV)</strong> initiative and connects with startup founders and venture investors across India.
+            </p>
+
+            <!-- Featured Published Article -->
+            <button type="button" class="article-link-card" onclick="openLightbox('assets/founder/article_tech_day.jpg', 'National Technology Day — The Oxygen of Present and Future', 'Published article authored by Rahul Chouhan')">
+              <img src="assets/founder/article_tech_day.jpg" alt="National Technology Day article by Rahul Chouhan" loading="lazy" decoding="async">
+              <div>
+                <span class="mono article-label">PUBLISHED ARTICLE</span>
+                <strong>"National Technology Day — The Oxygen of Present and Future"</strong>
+                <span class="article-sub">Authored by Rahul Chouhan • View full article &rarr;</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="archive-bar">
+          <h3 class="archive-heading">Campus &amp; Ecosystem Archive</h3>
+          <div class="filter-group" role="tablist" aria-label="Photo Archive Filters">
+            <button type="button" class="filter-btn active" onclick="filterArchive('all', this)">All (13)</button>
+            <button type="button" class="filter-btn" onclick="filterArchive('college', this)">Zee TV Ideabaaz (4)</button>
+            <button type="button" class="filter-btn" onclick="filterArchive('network', this)">Founders &amp; Investors (9)</button>
+          </div>
+        </div>
+
+        <!-- Verified Photos Grid -->
+        <div class="archive-grid" id="archive-grid">
+          <!-- College: Zee TV Show - Ideabaaz -->
+          <article class="photo-card" data-group="college" onclick="openLightbox('assets/founder/pimr_podium.jpg', 'Zee TV Show — Ideabaaz Presentation in College', 'Rahul Chouhan presenting at college session.')">
+            <div class="photo-frame">
+              <img src="assets/founder/pimr_podium.jpg" alt="Zee TV Show - Ideabaaz presentation in College" loading="lazy" decoding="async">
+              <span class="mono photo-tag">ZEE TV • IDEABAAZ</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Zee TV Show — Ideabaaz Presentation</h4>
+              <p>Presenting on stage during college session.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="college" onclick="openLightbox('assets/founder/pimr_stage_memento.jpg', 'Zee TV Show — Ideabaaz College Session', 'Stage felicitation during college presentation.')">
+            <div class="photo-frame">
+              <img src="assets/founder/pimr_stage_memento.jpg" alt="Zee TV Show - Ideabaaz presentation stage honor" loading="lazy" decoding="async">
+              <span class="mono photo-tag">ZEE TV • IDEABAAZ</span>
+            </div>
+            <div class="photo-caption">
+              <h4>College Presentation Honor</h4>
+              <p>Recognized during the Ideabaaz college session.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="college" onclick="openLightbox('assets/founder/pimr_mentoring_1.jpg', 'Zee TV Show — Ideabaaz College Session', 'Interacting with students on campus.')">
+            <div class="photo-frame">
+              <img src="assets/founder/pimr_mentoring_1.jpg" alt="Rahul Chouhan mentoring students during Ideabaaz college session" loading="lazy" decoding="async">
+              <span class="mono photo-tag">CAMPUS SESSION</span>
+            </div>
+            <div class="photo-caption">
+              <h4>College Student Interaction</h4>
+              <p>Guiding students after the Ideabaaz presentation.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="college" onclick="openLightbox('assets/founder/pimr_mentoring_2.jpg', 'Zee TV Show — Ideabaaz College Session', 'Answering student questions on campus.')">
+            <div class="photo-frame">
+              <img src="assets/founder/pimr_mentoring_2.jpg" alt="Rahul Chouhan Q&A at Ideabaaz college session" loading="lazy" decoding="async">
+              <span class="mono photo-tag">CAMPUS Q&amp;A</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Campus Q&amp;A Discussion</h4>
+              <p>Listening to student ideas during the Ideabaaz visit.</p>
+            </div>
+          </article>
+
+          <!-- Network: Founders & Investors -->
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_skyroot_ceo.jpg', 'With Skyroot Aerospace CEO', 'Rahul Chouhan with the CEO of Skyroot Aerospace.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_skyroot_ceo.jpg" alt="With Skyroot Aerospace CEO" loading="lazy" decoding="async">
+              <span class="mono photo-tag">FOUNDER CONNECT</span>
+            </div>
+            <div class="photo-caption">
+              <h4>With Skyroot Aerospace CEO</h4>
+              <p>Space-tech &amp; startup ecosystem dialogue.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_ideabaaz_founder.jpg', 'With Founder — Ideabaaz', 'Rahul Chouhan with the Founder of Ideabaaz.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_ideabaaz_founder.jpg" alt="With Founder - Ideabaaz" loading="lazy" decoding="async">
+              <span class="mono photo-tag">IDEABAAZ</span>
+            </div>
+            <div class="photo-caption">
+              <h4>With Founder — Ideabaaz</h4>
+              <p>Collaborating with the Founder of Ideabaaz (Zee TV).</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_archana_jagidar.jpg', 'With Archana Jagidar, Investor', 'Rahul Chouhan with Investor Archana Jagidar.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_archana_jagidar.jpg" alt="Archana Jagidar, Investor" loading="lazy" decoding="async">
+              <span class="mono photo-tag">INVESTOR</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Archana Jagidar, Investor</h4>
+              <p>Startup &amp; education ecosystem conversation.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_ideabaaz_team.jpg', 'Ideabaaz Team', 'Rahul Chouhan with the Ideabaaz team.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_ideabaaz_team.jpg" alt="Ideabaaz Team" loading="lazy" decoding="async">
+              <span class="mono photo-tag">IDEABAAZ TEAM</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Ideabaaz Team</h4>
+              <p>Together with the Zee TV Ideabaaz team.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_gsf_academy.jpg', 'With GSF Founders Academy', 'Rahul Chouhan with GSF Founders Academy.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_gsf_academy.jpg" alt="With GSF Founders Academy" loading="lazy" decoding="async">
+              <span class="mono photo-tag">GSF ACADEMY</span>
+            </div>
+            <div class="photo-caption">
+              <h4>With GSF Founders Academy</h4>
+              <p>Connecting within the GSF Founders Academy network.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_ideabaaz_investor.jpg', 'Ideabaaz (Zee TV Show) Investor', 'Rahul Chouhan with an Ideabaaz (Zee TV Show) Investor.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_ideabaaz_investor.jpg" alt="Ideabaaz (Zee TV Show) Investor" loading="lazy" decoding="async">
+              <span class="mono photo-tag">ZEE TV INVESTOR</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Ideabaaz (Zee TV Show) Investor</h4>
+              <p>Connecting with venture investors from the show.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_eximus_ventures.jpg', 'With Investor (Eximus Ventures)', 'Rahul Chouhan with an investor from Eximus Ventures.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_eximus_ventures.jpg" alt="With Investor (Eximus Ventures)" loading="lazy" decoding="async">
+              <span class="mono photo-tag">EXIMUS VENTURES</span>
+            </div>
+            <div class="photo-caption">
+              <h4>With Investor (Eximus Ventures)</h4>
+              <p>Engaging with Eximus Ventures.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_ian_investor.jpg', 'Investor (Indian Angel Network)', 'Rahul Chouhan with an investor from Indian Angel Network.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_ian_investor.jpg" alt="Investor (Indian Angel Network)" loading="lazy" decoding="async">
+              <span class="mono photo-tag">INDIAN ANGEL NETWORK</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Investor (Indian Angel Network)</h4>
+              <p>Alongside Indian Angel Network leadership.</p>
+            </div>
+          </article>
+
+          <article class="photo-card" data-group="network" onclick="openLightbox('assets/founder/net_investor_museo.jpg', 'With Startup Investor', 'Rahul Chouhan with startup investor.')">
+            <div class="photo-frame">
+              <img src="assets/founder/net_investor_museo.jpg" alt="With Startup Investor" loading="lazy" decoding="async">
+              <span class="mono photo-tag">INVESTOR</span>
+            </div>
+            <div class="photo-caption">
+              <h4>Startup Investor</h4>
+              <p>Discussing AI education and youth builders.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PARENT & STUDENT FAQS (100% Factual Only)
+         ================================================================= -->
+    <section class="section" id="faqs">
+      <div class="container">
+        <div class="section-head">
+          <span class="mono section-tag">FAQ // QUICK ANSWERS</span>
+          <h2 class="section-title">Common Parent Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+              <span>Does my child need prior coding experience?</span>
+              <span class="mono faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p>No prior coding background is required. Tier 01 starts step-by-step from the basics of AI, problem-solving logic, and age-appropriate Python.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+              <span>Do we need to buy an expensive laptop or graphics card?</span>
+              <span class="mono faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p>No. Any normal everyday laptop that runs a modern browser works, because real model training runs on a free Kaggle account.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+              <span>How many students are in one batch?</span>
+              <span class="mono faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p>Batches are strictly capped at 10 students only so every learner gets direct attention and personal mentorship.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" onclick="toggleFaq(this)" aria-expanded="false">
+              <span>How do I enroll or ask about fees and timings?</span>
+              <span class="mono faq-plus">+</span>
+            </button>
+            <div class="faq-body">
+              <p>Fill out the application form below or message Founder Rahul Chouhan directly on WhatsApp at +91 9644853833 (or email thisisrahu@gmail.com) for upcoming batch schedules and enrollment details.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         APPLY & DIRECT CONTACT
+         ================================================================= -->
+    <section class="section section-border" id="apply">
+      <div class="container">
+        <div class="apply-grid">
+          <div class="contact-panel hud-card">
+            <span class="mono section-tag">DIRECT COMMS</span>
+            <h2 class="section-title">Join the Next Batch of 10</h2>
+            <p class="contact-sub">
+              Reach out directly to Founder Rahul Chouhan via WhatsApp, phone, or email for batch availability and course details.
+            </p>
+
+            <div class="comms-list">
+              <a href="tel:+919644853833" class="comms-item">
+                <span class="mono comms-label">CALL / WHATSAPP</span>
+                <strong class="comms-val">+91 9644853833</strong>
+              </a>
+              <a href="mailto:thisisrahu@gmail.com" class="comms-item">
+                <span class="mono comms-label">OFFICIAL EMAIL</span>
+                <strong class="comms-val">thisisrahu@gmail.com</strong>
+              </a>
+              <div class="comms-item">
+                <span class="mono comms-label">COHORT LIMIT</span>
+                <strong class="comms-val">10 Students per Batch • Online</strong>
+              </div>
+            </div>
+
+            <div class="comms-cta-buttons">
+              <a href="https://wa.me/919644853833?text=Hi%20Rahul%2C%20I%20would%20like%20to%20know%20about%20joining%20the%20next%20Anderson%20Labs%20batch." target="_blank" rel="noopener" class="btn btn-gold btn-full">
+                Message on WhatsApp &rarr;
+              </a>
+              <a href="assets/Anderson_Labs_Course_Syllabus.pdf" download="Anderson_Labs_Course_Syllabus.pdf" target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                Download 1-Page Syllabus PDF &darr;
+              </a>
+            </div>
+          </div>
+
+          <div class="form-panel hud-card">
+            <h3 class="form-heading">Student Application</h3>
+            <p class="form-desc">Fill in the details below to open a pre-filled WhatsApp application directly to Rahul Chouhan.</p>
+
+            <form id="apply-form" onsubmit="handleApplySubmit(event)">
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="inq-email">Email Address *</label>
-                  <input type="email" id="inq-email" class="form-input" placeholder="parent@example.com" required>
+                  <label for="apply-name">Student Name *</label>
+                  <input type="text" id="apply-name" placeholder="Full name" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="inq-grade">Child's Grade *</label>
-                  <select id="inq-grade" class="form-select" required>
-                    <option value="">Select Child's Grade</option>
-                    <option value="Grade 3">Grade 3</option>
-                    <option value="Grade 4">Grade 4</option>
-                    <option value="Grade 5">Grade 5</option>
-                    <option value="Grade 6">Grade 6</option>
-                    <option value="Grade 7">Grade 7</option>
-                    <option value="Grade 8">Grade 8</option>
-                    <option value="Grade 9">Grade 9</option>
-                    <option value="Grade 10">Grade 10</option>
-                    <option value="Grade 11">Grade 11</option>
-                    <option value="Grade 12">Grade 12</option>
+                  <label for="apply-grade">Current Grade / Level *</label>
+                  <select id="apply-grade" required>
+                    <option value="">Select Grade</option>
+                    <option value="Grades 3–5">Grades 3–5</option>
+                    <option value="Grades 6–8">Grades 6–8</option>
+                    <option value="Grades 9–10">Grades 9–10</option>
+                    <option value="Grades 11–12">Grades 11–12</option>
+                    <option value="College Student">College Student</option>
                   </select>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="inq-message">Any specific goals or questions? (Optional)</label>
-                <textarea id="inq-message" class="form-textarea" rows="3" placeholder="e.g. Interested in robotics and Python for my 11-year-old..."></textarea>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="apply-phone">WhatsApp Number *</label>
+                  <input type="tel" id="apply-phone" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="form-group">
+                  <label for="apply-email">Email Address *</label>
+                  <input type="email" id="apply-email" placeholder="you@example.com" required>
+                </div>
               </div>
 
-              <button type="submit" class="btn btn-primary" style="width: 100%;">
-                Submit Inquiry & Get Syllabus PDF
+              <div class="form-group">
+                <label for="apply-track">Course Track *</label>
+                <select id="apply-track" required>
+                  <option value="Tier 01: AI Foundations & Coding (Grades 3–8)">Tier 01: AI Foundations &amp; Coding (Grades 3–8)</option>
+                  <option value="Tier 02: Build & Train Your Own AI (Grades 8–12)">Tier 02: Build &amp; Train Your Own AI (Grades 8–12)</option>
+                  <option value="Tier 03: Customize Open AI Models (Grades 10–12 & College)">Tier 03: Customize Open AI Models (Grades 10–12 &amp; College)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="apply-notes">What would you like to build? (Optional)</label>
+                <textarea id="apply-notes" rows="2" placeholder="Briefly share your interest or laptop setup..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-gold btn-full">
+                Send Application via WhatsApp &rarr;
               </button>
             </form>
           </div>
@@ -1443,323 +704,47 @@
     </section>
   </main>
 
-  <!-- ===================================================================
-       Footer
-       =================================================================== -->
+  <!-- Minimalist Footer -->
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top-grid">
-        <div class="footer-col">
-          <div class="brand-logo-wrap" style="margin-bottom: 16px;">
-            <svg class="brand-icon-svg" viewBox="0 0 100 100" fill="none">
-              <path d="M50 8L8 88H32L50 50L68 88H92L50 8Z" fill="#38BDF8"/>
-              <polygon points="50,52 35,84 65,84" fill="#FFFFFF"/>
-            </svg>
-            <div class="brand-text-block">
-              <div class="brand-name" style="color: #FFFFFF;">Anderson <span style="color: #38BDF8;">Labs</span></div>
-              <div class="brand-tagline-sub" style="color: #94A3B8;">LEARN • BUILD • CREATE • TOMORROW</div>
-            </div>
-          </div>
-          <p style="line-height: 1.6; max-width: 340px; margin-bottom: 20px;">
-            Anderson Labs is on a mission to democratize Artificial Intelligence for the next generation. We turn young consumers of algorithms into the innovators who lead them.
-          </p>
-          <div style="font-size: 0.825rem; color: #94A3B8;">
-            Direct Help: <a href="mailto:thisisrahu@gmail.com" style="color: #38BDF8; font-weight: 700;">thisisrahu@gmail.com</a> | <a href="tel:+919644853833" style="color: #38BDF8; font-weight: 700;">+91 9644853833</a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h5>Learning Tracks</h5>
-          <ul class="footer-links">
-            <li><a href="#curriculum" onclick="switchTrack('track-1')">AI Explorers (Grades 3–5)</a></li>
-            <li><a href="#curriculum" onclick="switchTrack('track-2')">AI Builders (Grades 6–8)</a></li>
-            <li><a href="#curriculum" onclick="switchTrack('track-3')">AI Innovators (Grades 9–12)</a></li>
-            <li><a href="#playground">Interactive AI Lab</a></li>
-            <li><a href="#projects">Student Project Showcase</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Quick Links</h5>
-          <ul class="footer-links">
-            <li><a href="#pillars">Why Learn AI Young?</a></li>
-            <li><a href="#path-quiz">Find Child's Track</a></li>
-            <li><a href="#why-us">Safety & COPPA Compliance</a></li>
-            <li><a href="#founder">Meet the Founder</a></li>
-            <li><a href="#faqs">Parent FAQs</a></li>
-            <li><a href="#contact">Contact & Support</a></li>
-            <li><a href="#" onclick="openPosterModal(); return false;">Original Printed Poster</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Connect Directly</h5>
-          <p style="margin-bottom: 14px; font-size: 0.85rem;">Reach out via WhatsApp or call our academic counselor:</p>
-          <a href="https://wa.me/919644853833?text=Hi%20Anderson%20Labs" target="_blank" class="btn btn-sm" style="background: #25D366; color: #0F172A; font-weight: 800; margin-bottom: 12px; width: 100%;">
-            💬 Chat on WhatsApp
-          </a>
-          <a href="tel:+919644853833" class="btn btn-sm btn-secondary" style="width: 100%; text-align: center;">
-            📞 Call +91 9644853833
-          </a>
-        </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>ANDERSON LABS</strong>
+        <span class="mono">EMPOWERING YOUNG MINDS WITH AI • LEARN TODAY, LEAD TOMORROW</span>
       </div>
-
-      <div class="footer-bottom">
-        <div class="footer-motto">
-          ANDERSON LABS — EMPOWERING YOUNG MINDS WITH AI
-        </div>
-        <div>
-          &copy; <span id="current-year">2026</span> Anderson Labs. All rights reserved. Built with pride based on the official educational poster.
-        </div>
+      <div class="footer-links">
+        <a href="tel:+919644853833">+91 9644853833</a>
+        <span>•</span>
+        <a href="mailto:thisisrahu@gmail.com">thisisrahu@gmail.com</a>
+        <span>•</span>
+        <span>&copy; <span id="current-year">2026</span> Anderson Labs</span>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================
-       Interactive Modals
-       =================================================================== -->
-
-  <!-- Modal 1: Book Free Trial Modal -->
-  <div class="modal-overlay" id="trial-modal-overlay">
-    <div class="modal-dialog">
-      <button class="modal-close-btn" onclick="closeTrialModal()" aria-label="Close Modal">&times;</button>
-      
-      <div id="trial-form-container">
-        <div style="text-align: center; margin-bottom: 24px;">
-          <div style="font-size: 2.2rem; margin-bottom: 6px;">🎉</div>
-          <h3 style="font-size: 1.7rem; color: var(--brand-navy); margin-bottom: 6px;">Book a Free 1:1 AI Trial Class</h3>
-          <p style="font-size: 0.95rem; color: var(--color-slate-600);">
-            Experience a personalized 45-minute live coding session. Your child will train an AI model live!
-          </p>
-        </div>
-
-        <form id="trial-booking-form" onsubmit="handleTrialSubmit(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="trial-parent-name">Parent's Name *</label>
-              <input type="text" id="trial-parent-name" class="form-input" placeholder="Your name" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="trial-child-name">Child's Name *</label>
-              <input type="text" id="trial-child-name" class="form-input" placeholder="Student's name" required>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="trial-phone">Mobile / WhatsApp Number *</label>
-              <input type="tel" id="trial-phone" class="form-input" placeholder="+91 9644853833" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="trial-email">Email Address *</label>
-              <input type="email" id="trial-email" class="form-input" placeholder="parent@gmail.com" required>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="trial-grade">Select Child's Grade *</label>
-              <select id="trial-grade" class="form-select" required>
-                <option value="">Select Grade</option>
-                <option value="Grade 3">Grade 3 (Ages 8-9)</option>
-                <option value="Grade 4">Grade 4 (Ages 9-10)</option>
-                <option value="Grade 5">Grade 5 (Ages 10-11)</option>
-                <option value="Grade 6">Grade 6 (Ages 11-12)</option>
-                <option value="Grade 7">Grade 7 (Ages 12-13)</option>
-                <option value="Grade 8">Grade 8 (Ages 13-14)</option>
-                <option value="Grade 9">Grade 9 (Ages 14-15)</option>
-                <option value="Grade 10">Grade 10 (Ages 15-16)</option>
-                <option value="Grade 11">Grade 11 (Ages 16-17)</option>
-                <option value="Grade 12">Grade 12 (Ages 17-18)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="trial-preferred-slot">Preferred Slot *</label>
-              <select id="trial-preferred-slot" class="form-select" required>
-                <option value="Saturday Morning (11:00 AM IST)">Saturday Morning (11:00 AM IST)</option>
-                <option value="Saturday Evening (5:00 PM IST)">Saturday Evening (5:00 PM IST)</option>
-                <option value="Sunday Morning (11:00 AM IST)">Sunday Morning (11:00 AM IST)</option>
-                <option value="Sunday Evening (5:00 PM IST)">Sunday Evening (5:00 PM IST)</option>
-                <option value="Weekday Evening (6:00 PM IST)">Weekday Evening (6:00 PM IST)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="background: var(--brand-sky-subtle); border: 1px solid #BAE6FD; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.85rem; color: #0369A1;">
-            ✨ <strong>No payment or card required.</strong> We will send the Google Meet invitation and starter kit directly to your WhatsApp and email.
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%;">
-            Confirm & Reserve Free Trial Slot
-          </button>
-        </form>
-      </div>
-
-      <!-- Success Confirmation (Hidden initially) -->
-      <div id="trial-success-container" style="display: none; text-align: center; padding: 20px 0;">
-        <div style="font-size: 3.5rem; margin-bottom: 12px;">🌟</div>
-        <h3 style="font-size: 1.8rem; color: var(--brand-navy); margin-bottom: 8px;">Trial Session Reserved!</h3>
-        <p style="color: var(--color-slate-600); font-size: 1rem; margin-bottom: 20px;" id="trial-success-message">
-          Awesome! We have booked your child's personalized trial class.
-        </p>
-
-        <div style="background: var(--color-slate-50); border: 1.5px dashed var(--brand-blue); border-radius: var(--radius-md); padding: 18px; margin-bottom: 24px; text-align: left;" id="trial-ticket-details">
-          <!-- Populated by JS -->
-        </div>
-
-        <div style="display: flex; gap: 12px; justify-content: center;">
-          <a id="trial-whatsapp-share-btn" href="#" target="_blank" class="btn btn-sm" style="background: #25D366; color: #0F172A; font-weight: 800;">
-            💬 Confirm via WhatsApp
-          </a>
-          <button class="btn btn-sm btn-secondary" onclick="closeTrialModal()">
-            Done & Return to Site
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 2: Original Poster Lightbox Modal -->
-  <div class="modal-overlay" id="poster-modal-overlay">
-    <div class="modal-dialog poster-modal-dialog">
-      <button class="modal-close-btn" onclick="closePosterModal()" aria-label="Close Modal">&times;</button>
-      <h3 style="font-size: 1.4rem; color: var(--brand-navy); margin-bottom: 4px;">Official Anderson Labs Poster</h3>
-      <p style="font-size: 0.85rem; color: var(--color-slate-600);">The foundational print creative translated into this interactive digital platform.</p>
-      
-      <img src="assets/poster.jpg" alt="Official Anderson Labs Poster" style="width: 100%; border-radius: 12px; margin-top: 12px;">
-      
-      <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; font-size: 0.825rem; color: var(--color-slate-500);">
-        <span>Phone: +91 9644853833</span>
-        <span>Email: thisisrahu@gmail.com</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal 3: Founder & Journey Photo Lightbox Modal -->
-  <div class="modal-overlay" id="gallery-lightbox-overlay">
-    <div class="modal-dialog lightbox-modal-dialog">
-      <button class="modal-close-btn" onclick="closeGalleryLightbox()" aria-label="Close Lightbox">&times;</button>
-      <img id="lightbox-img" src="" alt="Gallery preview">
-      <h3 id="lightbox-title" style="font-size: 1.35rem; color: var(--brand-navy); margin-bottom: 6px;"></h3>
-      <p id="lightbox-caption" style="font-size: 0.95rem; color: var(--color-slate-600);"></p>
-    </div>
-  </div>
-
-  <!-- Modal 4: Selective Cohort Application Modal -->
-  <div class="modal-overlay" id="apply-modal-overlay">
-    <div class="modal-dialog">
-      <button class="modal-close-btn" onclick="closeApplyModal()" aria-label="Close Modal">&times;</button>
-      
-      <div id="apply-form-container">
-        <div style="display: inline-block; background: #FEF3C7; color: #92400E; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px;">
-          Small Batches • Strictly 10 Students per Group
-        </div>
-        <h3 style="font-size: 1.6rem; color: var(--brand-navy); margin-bottom: 6px;">Apply to Build Your Own AI</h3>
-        <p style="font-size: 0.9rem; color: var(--color-slate-600); margin-bottom: 20px;">
-          Tell us a little about yourself. We review every applicant to ensure a great fit for our interactive batches of 10 students.
-        </p>
-
-        <form id="apply-form" onsubmit="handleApplySubmit(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="apply-student-name">Student Full Name *</label>
-              <input type="text" id="apply-student-name" class="form-input" placeholder="e.g. Aryan Sharma" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="apply-grade">Student Grade / Level *</label>
-              <select id="apply-grade" class="form-select" required>
-                <option value="">Select Grade</option>
-                <option value="Grade 6–8 (Middle School)">Grade 6–8 (Middle School)</option>
-                <option value="Grade 9–10 (Secondary)">Grade 9–10 (Secondary)</option>
-                <option value="Grade 11–12 (High School / JEE)">Grade 11–12 (High School / JEE / STEM)</option>
-                <option value="College Undergrad (B.Tech / BCA / BSc)">College Undergrad (B.Tech / BCA / BSc)</option>
-                <option value="Self-Taught Builder">Independent / Self-Taught Builder</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="apply-parent-phone">Parent / Student WhatsApp Number *</label>
-              <input type="tel" id="apply-parent-phone" class="form-input" placeholder="+91 98765 43210" pattern="[\+]?[0-9\s\-]{10,15}" required>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="apply-email">Email Address *</label>
-              <input type="email" id="apply-email" class="form-input" placeholder="aryan@example.com" required>
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="apply-track">Select Learning Track *</label>
-            <select id="apply-track" class="form-select" required>
-              <option value="Level 1: AI Foundations & Python Logic (Grades 6–8)">Level 1: AI Foundations &amp; Python Logic (Grades 6–8)</option>
-              <option value="Level 2: Build & Train Your Own AI from Scratch (Grades 8–10)">Level 2: Build &amp; Train Your Own AI from Scratch (Grades 8–10)</option>
-              <option value="Level 3: Advanced AI & Real Applications (Grades 10–12 & College)">Level 3: Advanced AI &amp; Real Applications (Grades 10–12 &amp; College)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="apply-laptop">Hardware Check *</label>
-            <select id="apply-laptop" class="form-select" required>
-              <option value="Yes, I have an everyday laptop (8GB RAM)">Yes, I have an everyday laptop (Windows/Mac/Linux, 8GB RAM)</option>
-              <option value="I need help verifying if my laptop is suitable">I need help verifying if my laptop is suitable</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="apply-ambition">What excites you about building AI? (Optional)</label>
-            <textarea id="apply-ambition" class="form-textarea" rows="2" placeholder="Tell us about a project idea or what kind of AI you would love to build..."></textarea>
-          </div>
-
-          <div style="background: #EFF6FF; border: 1px solid #BFDBFE; padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 20px; font-size: 0.82rem; color: #1E40AF;">
-            💡 <strong>Small Batches of 10 Students Only:</strong> Everything runs on free cloud tools. Zero expensive hardware or cloud subscriptions required.
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%;">
-            Submit Application &amp; Connect with Rahul Chouhan &rarr;
-          </button>
-        </form>
-      </div>
-
-      <!-- Application Success Confirmation -->
-      <div id="apply-success-container" style="display: none; text-align: center; padding: 20px 0;">
-        <div style="font-size: 3.5rem; margin-bottom: 12px;">🎉</div>
-        <h3 style="font-size: 1.8rem; color: var(--brand-navy); margin-bottom: 8px;">Application Received!</h3>
-        <p style="color: var(--color-slate-600); font-size: 1rem; margin-bottom: 20px;" id="apply-success-message">
-          Thank you for applying. Founder Rahul Chouhan reviews every candidate personally.
-        </p>
-
-        <div style="background: var(--color-slate-50); border: 1.5px dashed var(--brand-blue); border-radius: var(--radius-md); padding: 18px; margin-bottom: 24px; text-align: left;" id="apply-summary-details">
-          <!-- Populated by JS -->
-        </div>
-
-        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
-          <a id="apply-whatsapp-direct-btn" href="#" target="_blank" class="btn btn-sm" style="background: #25D366; color: #0F172A; font-weight: 800;">
-            💬 Fast-Track via WhatsApp
-          </a>
-          <button class="btn btn-sm btn-secondary" onclick="closeApplyModal()">
-            Return to Site
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Contact Pills (WhatsApp & Phone) -->
-  <div class="floating-actions-bar" aria-label="Quick Actions">
-    <a href="https://wa.me/919644853833?text=Hi%20Anderson%20Labs%2C%20I'd%20like%20to%20know%20more%20about%20the%20AI%20course%20for%20my%20child." target="_blank" class="float-action-btn btn-whatsapp-float" title="Chat on WhatsApp">
-      <span>💬</span>
+  <!-- Minimalist Quick Action Pills -->
+  <div class="floating-dock" aria-label="Quick Contact">
+    <a href="https://wa.me/919644853833?text=Hi%20Anderson%20Labs%2C%20I%20would%20like%20to%20learn%20more." target="_blank" rel="noopener" class="dock-btn dock-wa" title="WhatsApp">
+      💬
     </a>
-    <a href="tel:+919644853833" class="float-action-btn btn-phone-float" title="Call Us Directly">
-      <span>📞</span>
+    <a href="tel:+919644853833" class="dock-btn dock-call" title="Call +91 9644853833">
+      📞
     </a>
   </div>
 
-  <!-- Confetti Canvas for Celebratory Moments -->
-  <canvas id="confetti-canvas"></canvas>
+  <!-- Minimalist Lightbox Modal (Used for Poster & Archive Photos) -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="Preview">
+      </div>
+      <div class="lightbox-meta">
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
 
-  <!-- Interactive JavaScript Engine -->
   <script src="app.js"></script>
 </body>
 </html>
