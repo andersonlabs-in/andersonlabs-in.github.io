@@ -607,6 +607,10 @@ main, header, footer {
   border-bottom: 1px solid var(--border-subtle);
 }
 
+.compare-table-4 .compare-row {
+  grid-template-columns: 0.9fr 0.95fr 1.05fr 1.2fr;
+}
+
 .compare-row:last-child {
   border-bottom: none;
 }
@@ -634,7 +638,9 @@ main, header, footer {
   border-right: 1px solid var(--border-subtle);
 }
 
-.compare-col-other {
+.compare-col-other,
+.compare-col-school,
+.compare-col-cse {
   color: var(--star-muted);
   border-right: 1px solid var(--border-subtle);
 }
@@ -651,6 +657,12 @@ main, header, footer {
 
 .check-gold {
   color: var(--sw-gold);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.cross-dim {
+  color: #64748B;
   font-weight: 700;
   margin-right: 6px;
 }
@@ -1716,7 +1728,8 @@ a.comms-item:hover {
     padding-top: 24px;
   }
 
-  .compare-row {
+  .compare-row,
+  .compare-table-4 .compare-row {
     grid-template-columns: 1fr;
   }
 
@@ -1734,7 +1747,9 @@ a.comms-item:hover {
     padding: 12px 16px 8px !important;
   }
 
-  .compare-col-other {
+  .compare-col-other,
+  .compare-col-school,
+  .compare-col-cse {
     border-right: none;
     padding: 8px 16px !important;
     font-size: 0.85rem !important;
@@ -1746,8 +1761,26 @@ a.comms-item:hover {
     font-weight: 600;
   }
 
+  .compare-col-school::before {
+    content: 'School AI: ';
+    color: var(--star-muted);
+    font-weight: 600;
+  }
+
+  .compare-col-cse::before {
+    content: 'CS Engineering: ';
+    color: var(--star-muted);
+    font-weight: 600;
+  }
+
   .compare-col-us {
     padding: 10px 16px 14px !important;
+  }
+
+  .compare-table-4 .compare-col-us::before {
+    content: 'Anderson Labs: ';
+    color: var(--sw-gold);
+    font-weight: 700;
   }
 
   .proof-link {
